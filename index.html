@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><script src="https://myhub.ia.br/canvas-vendor/tailwind.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sabedoria Financeira Bíblica</title>
+<meta name="description" content="Descubra seu perfil financeiro bíblico, trilha de 7 dias, orçamento por CSV e planos de acesso." />
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#0a0e1a; --card:#141829; --ink:#f5f0e3; --muted:#a89f8a;
+  --gold:#e8c547; --primary:#c9a227; --line:rgba(201,162,39,.2);
+  --radius:18px;
+  --jose:#4a9eff; --prodigo:#ff8c42; --virtuosa:#6bcf7f; --sansao:#ff4757; --neemias:#a855f7;
+  --perfil-cor:var(--jose);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif}
+button{font-family:inherit;cursor:pointer;border:none;background:none;font-size:1rem;color:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem;width:100%;padding:.6rem .75rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+textarea{resize:vertical;min-height:80px}
+label{font-size:.78rem;font-weight:600;color:var(--muted);display:block;margin:.6rem 0 .25rem;text-transform:uppercase;letter-spacing:.04em}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;position:relative}
+
+.bar{position:sticky;top:0;z-index:30;background:rgba(10,14,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.6rem;padding:.75rem 1rem}
+.bar .logo{font-family:Georgia,serif;font-weight:700;color:var(--gold);font-size:1.05rem;line-height:1.1;flex:1;letter-spacing:.05em}
+.bar .nav-tabs{display:flex;gap:.35rem}
+.pill{font-size:.72rem;font-weight:700;padding:.4rem .6rem;border-radius:999px;background:var(--line);color:var(--muted);white-space:nowrap}
+.pill.on{background:var(--primary);color:#1a1a1a}
+.pill:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.view{display:none;flex:1;padding:1rem 1rem 2rem}
+.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;margin-bottom:.9rem}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;width:100%;padding:.85rem 1rem;border-radius:14px;font-weight:700;font-size:1rem;transition:transform .06s,opacity .15s}
+.btn:active{transform:scale(.985)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn-primary{background:var(--primary);color:#1a1a1a}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--primary));color:#1a1a1a}
+.btn-dark{background:#6d540f;color:#fff}
+.btn-line{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn-sm{width:auto;padding:.5rem .8rem;font-size:.85rem}
+
+.hero{padding:1.2rem 0 .3rem;text-align:center}
+.hero .tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:.4rem;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;background:rgba(201,162,39,.05)}
+.hero h1{font-size:2.2rem;line-height:1.1;color:var(--ink);margin-top:.8rem}
+.hero h1 span{background:linear-gradient(135deg,var(--gold),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{color:var(--muted);margin-top:.8rem;font-size:.95rem;max-width:400px;margin-left:auto;margin-right:auto}
+
+.characters-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:1rem}
+.character-btn{
+  display:flex;flex-direction:column;align-items:center;gap:.35rem;
+  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:.5rem .3rem;cursor:pointer;transition:border-color .2s, transform .15s;
+  position:relative;
+}
+.character-btn:hover{border-color:var(--perfil-cor)}
+.character-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.character-btn[aria-pressed="true"]{border-color:var(--perfil-cor);box-shadow:0 0 0 3px color-mix(in srgb, var(--perfil-cor) 30%, transparent)}
+.character-btn .thumb{
+  width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;
+  background:#0a0e1a;
+}
+.character-btn .thumb img{
+  width:100%;height:100%;object-fit:cover;object-position:center 25%;
+  display:block;
+}
+.character-btn .char-name{font-size:.65rem;color:var(--muted);text-align:center;line-height:1.2;font-weight:600}
+
+.section-title{font-size:1rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:1rem 0 .5rem}
+.section-title:first-child{margin-top:0}
+.row{display:flex;gap:.6rem}.row>*{flex:1}
+.badge{display:inline-block;font-size:.68rem;font-weight:800;padding:.22rem .55rem;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.badge-green{background:rgba(30,107,58,.2);color:#6bcf7f}
+.badge-gold{background:rgba(201,162,39,.2);color:var(--gold)}
+.badge-red{background:rgba(179,65,47,.2);color:#ff6b6b}
+.badge-gray{background:rgba(168,159,138,.2);color:var(--muted)}
+.muted{color:var(--muted);font-size:.85rem}
+.small{font-size:.82rem}
+.divider{height:1px;background:var(--line);margin:1rem 0}
+.verse{font-style:italic;color:var(--gold);border-left:3px solid var(--primary);padding:.3rem 0 .3rem .8rem;margin:.6rem 0;font-family:Georgia,serif;font-size:1.05rem}
+.progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--primary));border-radius:999px;transition:width .3s}
+.checklist{list-style:none}
+.checklist li{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.checklist li:last-child{border-bottom:none}
+.checklist input[type=checkbox]{width:20px;height:20px;flex:0 0 auto;accent-color:var(--gold);margin-top:.15rem}
+
+.plan{position:relative;border:1.5px solid var(--line);border-radius:var(--radius);padding:1rem;background:var(--card)}
+.plan.destaque{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,39,.15)}
+.plan .nome{font-family:Georgia,serif;font-size:1.25rem;font-weight:700;color:var(--gold)}
+.plan .preco{font-size:1.8rem;font-weight:800;color:var(--ink)}
+.plan .a-vista{font-size:.8rem;color:var(--gold);font-weight:700}
+.plan .parcelado{font-size:.78rem;color:var(--muted);margin-top:.15rem}
+.plan ul{list-style:none;margin:.6rem 0}
+.plan li{font-size:.85rem;padding:.3rem 0;display:flex;gap:.5rem;color:var(--ink)}
+.plan li::before{content:"✓";color:var(--gold);font-weight:800}
+.plan li.off{color:var(--muted)}
+.plan li.off::before{content:"—";color:var(--muted)}
+.plan-destaque-band{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1a1a;font-size:.65rem;font-weight:800;letter-spacing:.08em;padding:.25rem .7rem;border-radius:999px;text-transform:uppercase}
+.grid-3{display:grid;grid-template-columns:1fr;gap:.8rem}
+
+.tab-strip{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.4rem}
+.tab{flex:0 0 auto;padding:.55rem .9rem;border-radius:999px;background:var(--line);font-weight:700;font-size:.85rem;color:var(--muted)}
+.tab.on{background:var(--primary);color:#1a1a1a}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.days30{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem}
+.day30{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;font-size:.72rem;font-weight:700;color:var(--muted);cursor:pointer}
+.day30.on{background:var(--gold);color:#1a1a1a;border-color:var(--gold)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--primary);color:#1a1a1a;padding:.7rem 1.1rem;border-radius:12px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90%;text-align:center;font-weight:700}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.back{font-size:.85rem;color:var(--gold);font-weight:700;display:inline-flex;align-items:center;gap:.3rem;margin-bottom:.6rem}
+.back:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+blockquote{background:var(--card);border-left:3px solid var(--gold);padding:.8rem;border-radius:8px;margin:.4rem 0;font-style:italic;color:var(--ink)}
+.wa{background:#25D366;color:#fff}
+
+.result-stage{
+  position:relative;
+  min-height:100%;
+  padding:0 0 2rem;
+  overflow:hidden;
+}
+.result-stage::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 30%, color-mix(in srgb, var(--perfil-cor) 22%, transparent) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 80%, color-mix(in srgb, var(--perfil-cor) 12%, transparent) 0%, transparent 60%),
+    var(--bg);
+  animation:breath 8s ease-in-out infinite alternate;
+  z-index:0;
+}
+@keyframes breath{
+  0%{opacity:.85;transform:scale(1)}
+  100%{opacity:1;transform:scale(1.03)}
+}
+@media (prefers-reduced-motion: reduce){
+  .result-stage::before{animation:none}
+  .float-up,.float-up-delayed{animation:none!important;transform:none!important}
+}
+.result-content{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;
+}
+.result-hero{
+  position:relative;
+  width:100%;
+  border-radius:var(--radius);
+  overflow:hidden;
+  background:#05070f center top/cover no-repeat fixed;
+  aspect-ratio:16/10;
+}
+.result-hero::after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,
+    rgba(5,7,15,0) 0%,
+    rgba(5,7,15,0.15) 45%,
+    rgba(5,7,15,0.75) 75%,
+    rgba(5,7,15,0.95) 100%);
+  pointer-events:none;
+}
+.result-hero-overlay{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:1.2rem 1.4rem 1.6rem;
+  text-align:center;
+  z-index:2;
+}
+.result-call{
+  font-size:.72rem;font-weight:800;letter-spacing:.22em;
+  text-transform:uppercase;color:rgba(245,240,227,.85);
+  margin-bottom:.5rem;
+  text-shadow:0 2px 8px rgba(0,0,0,.6);
+}
+.result-name{
+  font-family:Georgia,serif;
+  font-size:clamp(2.4rem,9vw,4.5rem);
+  line-height:1;
+  color:var(--perfil-cor);
+  font-weight:700;
+  letter-spacing:.02em;
+  text-shadow:0 4px 24px rgba(0,0,0,.7);
+  margin-bottom:.7rem;
+}
+.result-label{
+  display:inline-block;
+  font-size:.9rem;font-weight:700;
+  padding:.45rem 1.1rem;
+  border-radius:999px;
+  background:var(--perfil-cor);
+  color:#1a1a1a;
+}
+.result-texts{
+  display:flex;flex-direction:column;gap:.6rem;
+  padding:1.4rem .2rem 0;
+}
+.result-desc{
+  font-size:1.05rem;line-height:1.65;color:var(--ink);
+  margin-top:.3rem;
+}
+.result-desc p{margin-bottom:.9rem}
+.result-desc p:last-child{margin-bottom:0}
+@media (prefers-reduced-motion: no-preference){
+  .float-up{animation:floatUp 6s ease-in-out infinite alternate}
+  .float-up-delayed{animation:floatUp 6s ease-in-out infinite alternate;animation-delay:-3s}
+}
+@keyframes floatUp{
+  0%{transform:translateY(0)}
+  100%{transform:translateY(-6px)}
+}
+.profile-selector{
+  display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin:.5rem 0;
+}
+.profile-selector button{
+  flex:0 0 auto;
+  padding:.45rem .7rem;
+  border-radius:999px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  color:var(--muted);
+  font-size:.75rem;font-weight:700;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.profile-selector button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.profile-selector button[aria-pressed="true"]{
+  border-color:var(--perfil-cor);
+  color:var(--perfil-cor);
+  background:color-mix(in srgb, var(--perfil-cor) 12%, transparent);
+}
+.verse-card{
+  background:linear-gradient(135deg, color-mix(in srgb, var(--perfil-cor) 10%, transparent), transparent);
+  border-color:color-mix(in srgb, var(--perfil-cor) 30%, transparent);
+}
+.verse-card blockquote{
+  border-left-color:var(--perfil-cor);
+  margin:0;
+}
+.trilhas-list{list-style:none}
+.trilhas-list li{
+  display:flex;gap:.6rem;align-items:flex-start;
+  padding:.5rem 0;border-bottom:1px solid var(--line);
+}
+.trilhas-list li:last-child{border-bottom:none}
+.trilhas-list li::before{
+  content:"▸";color:var(--perfil-cor);font-weight:800;font-size:1.1rem;
+}
+.primeiro-passo{
+  background:linear-gradient(135deg, color-mix(in srgb, var(--perfil-cor) 12%, transparent), transparent);
+  border-color:color-mix(in srgb, var(--perfil-cor) 30%, transparent);
+}
+.primeiro-passo h3{color:var(--perfil-cor)}
+.result-actions{display:flex;flex-direction:column;gap:.6rem;margin-top:.5rem}
+
+@media (min-width:720px){
+  .app{max-width:900px}
+  .result-hero{aspect-ratio:21/10}
+  .result-hero-overlay{padding:2rem 2.5rem 2.4rem}
+  .result-call{font-size:.8rem;letter-spacing:.28em}
+  .result-label{font-size:1rem;padding:.55rem 1.4rem}
+  .characters-row{grid-template-columns:repeat(5,1fr);gap:.8rem}
+}
+@media (min-width:1024px){
+  .result-hero{aspect-ratio:21/9}
+}
+@media (max-width:719px){
+  .result-hero{aspect-ratio:3/4;border-radius:0;margin:0 -1rem 0;background-attachment:scroll}
+  .result-hero-overlay{padding:1rem 1.2rem 1.4rem}
+  .characters-row{grid-template-columns:repeat(5,1fr);gap:.4rem}
+  .character-btn .char-name{font-size:.6rem}
+}
+.demo-banner{position:sticky;top:0;z-index:41;background:var(--gold);color:#1a1a1a;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.06em;padding:.4rem .6rem;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+body.demo-ativo .bar{top:28px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="logo">SABEDORIA<br>FINANCEIRA</div>
+    <nav class="nav-tabs" aria-label="Navegação principal">
+      <button class="pill on" data-view="home">Início</button>
+      <button class="pill" data-view="planos">Planos</button>
+      <button class="pill" data-view="jornada">Jornada</button>
+      <button class="pill" data-view="contatos" id="nav-clientes" style="display:none">Clientes</button>
+    </nav>
+  </header>
+
+  <section class="view on" id="view-home" aria-label="Tela inicial">
+    <div class="hero">
+      <span class="tag">✨ Diagnóstico gratuito</span>
+      <h1>Descubra seu <span>Perfil Financeiro Bíblico</span></h1>
+      <p>Qual personagem da Bíblia revela a sua forma de lidar com o dinheiro? Responda ao diagnóstico e receba um caminho prático para administrar o que Deus lhe confiou.</p>
+    </div>
+    <div class="card center" style="margin-top:1.5rem">
+      <button class="btn btn-gold" onclick="mostrarDiagnostico()" style="padding:1rem;font-size:1.1rem">Iniciar Diagnóstico →</button>
+      <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:1rem;font-size:.85rem;color:var(--muted)">
+        <span>📋 15 perguntas</span>
+        <span>⏱ 3 minutos</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="serif" style="color:var(--gold);margin-bottom:.6rem">Qual deles é você?</h3>
+      <div class="characters-row" role="group" aria-label="Seleção de perfil bíblico"></div>
+    </div>
+
+    <div class="card">
+      <h3 class="serif" style="color:var(--gold);margin-bottom:.6rem">Seu plano atual</h3>
+      <p class="muted" id="plano-atual-texto">Freemium — você ainda não liberou Prata ou Ouro.</p>
+      <div style="margin-top:.6rem"><button class="btn btn-sm btn-gold" onclick="mostrarView('planos')">Ver planos</button></div>
+    </div>
+    <div class="card">
+      <h3 class="serif" style="color:var(--gold);margin-bottom:.6rem">Como funciona</h3>
+      <ul class="checklist">
+        <li>🥇 <span><b>Diagnóstico</b><br><span class="small muted">Responda as perguntas e conheça seu perfil.</span></span></li>
+        <li>📖 <span><b>Trilha de 7 dias</b><br><span class="small muted">Vídeo, reflexão e tarefa prática por dia.</span></span></li>
+        <li>💎 <span><b>Desbloqueie Prata/Ouro</b><br><span class="small muted">Com código de acesso após a compra.</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="view" id="view-diagnostico" aria-label="Questionário"></section>
+  <section class="view" id="view-resultado" aria-label="Resultado do perfil"></section>
+  <section class="view" id="view-orcamento" aria-label="Orçamento"></section>
+
+  <section class="view" id="view-planos" aria-label="Planos de acesso">
+    <div class="section-title">Escolha seu plano</div>
+    <p class="muted small">Pagamento seguro via Asaas. Ao comprar, você recebe seu código de acesso por WhatsApp. <strong>Parcele em até 10x</strong> no cartão.</p>
+    <div class="grid-3" style="margin-top:.8rem">
+      <div class="plan">
+        <div class="nome">Freemium</div>
+        <div class="preco">R$ 0</div>
+        <ul>
+          <li>Diagnóstico do perfil financeiro bíblico</li>
+          <li>Dia 1 da trilha liberado</li>
+          <li>Calculadora de dízimo</li>
+          <li class="off">Trilha completa de 7 dias</li>
+          <li class="off">Desafio dos 30 dias</li>
+          <li class="off">Mentoria em grupo</li>
+        </ul>
+      </div>
+      <div class="plan destaque">
+        <div class="plan-destaque-band">Recomendado</div>
+        <div class="nome">Prata</div>
+        <div class="preco">R$ 167 <span class="muted" style="font-size:.9rem;font-weight:400">/ ano</span></div>
+        <div class="a-vista">à vista R$ 147</div>
+        <div class="parcelado">ou 10x de R$ 16,70 no cartão</div>
+        <ul>
+          <li>Diagnóstico completo do perfil financeiro bíblico</li>
+          <li>Trilha completa de 7 dias (vídeos, reflexões e tarefas práticas)</li>
+          <li>Desafio dos 30 dias de hábitos financeiros</li>
+          <li>Orçamento inteligente com importação por CSV</li>
+          <li>Calculadora de dízimo e ofertas</li>
+          <li>Acompanhamento de metas e progresso</li>
+          <li>Acesso à comunidade de testemunhos</li>
+        </ul>
+        <button class="btn btn-gold" onclick="comprar('prata')">Assinar Prata · parcelado em até 10x</button>
+      </div>
+      <div class="plan">
+        <div class="nome">Ouro</div>
+        <div class="preco">R$ 267 <span class="muted" style="font-size:.9rem;font-weight:400">/ ano</span></div>
+        <div class="a-vista">à vista R$ 237</div>
+        <div class="parcelado">ou 10x de R$ 26,70 no cartão</div>
+        <ul>
+          <li>Diagnóstico completo do perfil financeiro bíblico</li>
+          <li>Trilha completa de 7 dias (vídeos, reflexões e tarefas práticas)</li>
+          <li>Desafio dos 30 dias de hábitos financeiros</li>
+          <li>Orçamento inteligente com importação por CSV</li>
+          <li>Calculadora de dízimo e ofertas</li>
+          <li>Acompanhamento de metas e progresso</li>
+          <li>Acesso à comunidade de testemunhos</li>
+          <li>Mentoria em grupo com encontros periódicos</li>
+          <li>1 consulta individual com 10% de desconto</li>
+          <li>Cupom exclusivo CONSULTA10</li>
+          <li>Prioridade no suporte</li>
+          <li>Conteúdos exclusivos</li>
+        </ul>
+        <button class="btn btn-dark" onclick="comprar('ouro')">Assinar Ouro · parcelado em até 10x</button>
+      </div>
+    </div>
+    <div class="card center" style="margin-top:.8rem">
+      <p class="small muted">Já comprou?</p>
+      <button class="btn btn-line" onclick="abrirCodigoAcesso()">Tenho um código de acesso</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-codigo" aria-label="Código de acesso"></section>
+
+  <section class="view" id="view-jornada" aria-label="Minha jornada">
+    <div class="section-title">Minha Jornada</div>
+    <p class="muted small">Ferramentas para continuar crescendo. Escolha por onde começar.</p>
+    <div class="tab-strip" style="margin:.6rem 0" role="tablist">
+      <button class="tab on" data-jtab="trilha" role="tab" onclick="handleJtabClick('trilha')">Trilha 7 dias</button>
+      <button class="tab" data-jtab="dizimo" role="tab" onclick="handleJtabClick('dizimo')">Dízimo</button>
+      <button class="tab" data-jtab="desafio" role="tab" onclick="handleJtabClick('desafio')">Desafio 30</button>
+      <button class="tab" data-jtab="comunidade" role="tab" onclick="handleJtabClick('comunidade')">Comunidade</button>
+    </div>
+    <div id="jtab-trilha"></div>
+    <div id="jtab-dizimo"></div>
+    <div id="jtab-desafio"></div>
+    <div id="jtab-comunidade"></div>
+  </section>
+
+  <section class="view" id="view-contatos" aria-label="Clientes">
+    <div class="section-title">Clientes (CRM)</div>
+    <div class="row">
+      <button class="btn btn-sm btn-primary" onclick="novoContato()">+ Novo contato</button>
+      <button class="btn btn-sm btn-line" onclick="exportarContatosCSV()">Exportar CSV</button>
+    </div>
+    <div id="contatos-form"></div>
+    <div id="contatos-lista" style="margin-top:.8rem"></div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var CONFIG = {
+  supabaseUrl: "https://gyrsnvhsbwpjujtslhfg.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd5cnNudmhzYndwanVqdHNsaGZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxMzcyOTgsImV4cCI6MjExMzcxMzI5OH0.6alPtPeIsHW926Ku4XKCabm7r6PdQfNmKzgQNepupWY",
+  demoOuro: "SFB-OUR-DEMO1",
+  demoPrata: "SFB-PRA-DEMO1",
+  whatsapp: "5511995417728",
+  linkPrata: "https://www.asaas.com/000/c/bi7y3fee3fw0hjwg",
+  linkOuro: "https://www.asaas.com/000/c/1qxuwow88oz25thm",
+  cupomConsulta: "CONSULTA10",
+  adminSenha: "SFB-Admin-2026"
+};
+
+var sb = null;
+var sbPronto = false;
+try {
+  if (window.supabase && CONFIG.supabaseUrl && CONFIG.supabaseAnonKey) {
+    sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+    sbPronto = true;
+  }
+} catch (e) { sbPronto = false; }
+
+var IMG = {
+  jose: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O1BX0e3iBEjMyBQOtBAqXA8jhH.jpeg?Expires=1798317917&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=dzLgqaAaWM9gXAZ6tnwzEwUcG4EtYO63qzTfxbQorVXg1pasrYVP1o2CvyxuDY-pK7mqccPXMlNf1fyXPHqwzIYyP2D-1etVqFLCvB7y56fjLJPvdaOpNrkT~DmFG3avljcK7YoZaoNCnqpmcfVETlbNLByAvMCo7Qrw0OnuxEA8HptZ9JFoBxNHtrf17yN9SWthwXnTB9edyxWdMSbxclnGild1wdyHUtHP5HAa9mImL76jPqgVlAne6KRyxPmpKYnSEjDK6x1fyrQGRC9cICyNc8comGJbN2THSR0EudC-rOg72w84pz8o-2z7cZrR-Nxoz2MLa2WP7cOPZT~DrA__",
+  neemias: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O1AUExVu2tHL4qgXrrerGCTiuB.jpeg?Expires=1798317917&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=bTYZOhGaC8PwFS8zTeX1iUkshXVM8Hf1~o~X8onalYnOPaXo6LUo-tLSzjSFX5Jocxu9nerwygGH0yHVv6NzQtUFNzaa6ZDyLrwOSiUXxwlD3m4aFustTEpZi0wK5kginBalLubHTOVtteyIehmbMIxH~d6YXdaYITVJDCYV3XuXzeoXKVrA2ghArrCJ1dfyX8hP-1YWBXMAPWB0LO2pNQ~6Sz~Ao9k1T1JjCWpSVZEDWtWLynN30c62IjdWyTnnP6QVpBT9H4Xyx4D1KA~p1D8TOu8qfvKcZC7wceWxAA8p6B0NCIUvo0u26eG5uVB46~2POmvJctmlmsxT~BS1zw__",
+  sansao: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O1AUEVhX2Cf8qdwyaG6rkjZVvB.jpeg?Expires=1798317917&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=ALP0ha-7SSYsNVkVCxn9CxmHDADyBFi4oUo28fp2I341rnUZHs1ES3nvKIxtcfNLJhL6U0EoSGP5b16A2rdHa~BvRBIvTP4K8HO-ZxWgVxt7JmP~wxx0Wt-aWNWcRJY1O9CyBJF-8FogeLvJxCLfXNyQD2pMZNyaalAjkqKnvtWndfF9KOUlMCr5igPVs~xcvion7MCgY9JwEAaeJgcrq-KAeUFn0ChyLoZCFIf8qq6KgjiSAhmAP3Af~GwJS7yJ0zBSUg1AShvvTLfWMtHMDZg8TO57RDJ30EvVvqG-i4MwmqMn6I398fGIhvnWIcNU1SIQYC-Cr8r3feoiLtph8g__",
+  virtuosa: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O1BWsmollEdbTf4GmOO816KiSx.jpeg?Expires=1798317917&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=Lp4WdJTz85WzclWJCOVLJE8UqiSneMuMfNkvkKnYV1XuvcfeTvYdl~asZm~KAsCzXDLjg2vXQzag35X1L93aWj4NFKPI~ijfF3gz-gdphcKV8isotzMZabAghJuY3FIDKXD3UwhR4G~b1a5dUW38XfZm6n4cOCEG0zMo~gRvB8fSaPiYO4A4utR57PMY6t4lfpoI0szUwrRbtFFL9o8fXI1w8~YQR0FqUGQsMc1EleowFlx5iBTta8ES7u2YDRm-e3HaXjaHCf~L6eIXwv28fKiBUHEa9RxvfFyOY7zP6Plc6Jd4XqQHkPO1RwX-IpRMJ08vcgEJisfS3DKy49BT9w__",
+  prodigo: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O1BX4ZSLcS1JL6h9LRIIu3TJr1.jpeg?Expires=1798317917&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=H7mtTnkkbA-NdgrEJ55IBUirxWk3Vg9QwQwTYhrUNyFiCJqEsx0qtz3ayVnv0gLp7u8~nysl5ffWQZ7Vzq6kkapq2wo36rGIbwb37rcnAjbOLB7y0iidDeAn~VTztOQPTT2Q-SWt2xPNBvP-m7f1IktMGdGYggBHRsTz7dWEErVOatFrmh~lx-xnX-meXps3jqXAS0KW8oaR0~DnnxTffIrRxdvhTHTb5AhCT186LYF7HDIDg5sPyH9khJ5htVUrNc-idrh8cfmnj645L~bkAc53Nixd1ZQAnoGnvtMm4wc6WvYlt9I-F1wKxLlK5X7PIdM6fTpA-ooBVv~tacUF7A__",
+};
+
+var PERFIS = [
+  { id: "jose", nome: "José do Egito", perfil: "Perfil Poupador", imagem: IMG.jose,
+    alt: "José do Egito segurando espigas de trigo, sob céu dourado.",
+    cor: "var(--jose)", corHex: "#4a9eff",
+    descricao: "Você tende a valorizar a prudência, a preparação e a construção de segurança para o futuro.",
+    descricaoCompleta: "<p>Você tende a valorizar a prudência, a preparação e a construção de segurança para o futuro. Assim como José administrou os sete anos de fartura para proteger o Egito dos sete anos de fome, você entende que poupar hoje é proteger o amanhã.</p><p>Sua maior força é a paciência. Sua maior tentação é guardar demais e viver de menos. O equilíbrio está em separar o que é reserva do que é propósito — e deixar o que sobra florescer.</p>",
+    versiculo: "Assim, o mantimento será para provimento da terra nos sete anos de fome.", referencia: "Gênesis 41:36",
+    trilhas: ["Os 7 Anos Gordos", "Multiplicando Talentos", "De Poupador a Investidor"],
+    primeiroPasso: "Defina o tamanho ideal da sua reserva (6 meses de despesas) e dê um destino de crescimento ao que passar disso." },
+  { id: "prodigo", nome: "Filho Pródigo", perfil: "Perfil Gastador", imagem: IMG.prodigo,
+    alt: "O Filho Pródigo caminhando de volta ao pai, em cena de reencontro.",
+    cor: "var(--prodigo)", corHex: "#ff8c42",
+    descricao: "Você pode gostar de viver o presente e aproveitar oportunidades. Equilibrar impulso e planejamento pode fortalecer suas escolhas.",
+    descricaoCompleta: "<p>Você gosta de viver o presente e aproveitar as oportunidades que a vida oferece. O dinheiro, para você, é meio de experiência — não fim em si mesmo. Isso é um dom, mas sem freio vira fuga.</p><p>O caminho do Filho Pródigo mostra que a volta sempre é possível. Não se trata de parar de viver, mas de viver com intenção: separar primeiro o que honra a Deus, o que constrói o seu futuro, e só então aproveitar sem culpa o que sobrar.</p>",
+    versiculo: "Levantar-me-ei, e irei ter com o meu pai.", referencia: "Lucas 15:18",
+    trilhas: ["Voltando ao Pai", "Construindo minha Reserva", "Dinheiro com Propósito"],
+    primeiroPasso: "Antes de gastar, separe três partes assim que receber: Deus, o seu futuro e as contas. O que sobrar é para aproveitar sem culpa." },
+  { id: "virtuosa", nome: "Mulher Virtuosa", perfil: "Perfil Investidor", imagem: IMG.virtuosa,
+    alt: "A Mulher Virtuosa administrando seus bens com visão de longo prazo.",
+    cor: "var(--virtuosa)", corHex: "#6bcf7f",
+    descricao: "Você demonstra iniciativa e visão de longo prazo, buscando fazer os recursos crescerem com intenção e responsabilidade.",
+    descricaoCompleta: "<p>Você demonstra iniciativa e visão de longo prazo. Assim como a Mulher Virtuosa examinava uma propriedade antes de adquiri-la, você busca fazer os recursos crescerem com intenção e responsabilidade.</p><p>Seu desafio é não carregar tudo sozinha e lembrar que investir também é investir em pessoas — família, comunidade e legado. Riqueza sem propósito vira peso; com propósito, vira herança.</p>",
+    versiculo: "Examina uma propriedade e adquire-a; planta uma vinha com as rendas do seu trabalho.", referencia: "Provérbios 31:16",
+    trilhas: ["Gerindo com Excelência", "Carteira com Propósito", "Legado para Filhos"],
+    primeiroPasso: "Escreva o propósito de cada investimento que você tem hoje. O que não tiver propósito claro merece ser revisto." },
+  { id: "sansao", nome: "Sansão", perfil: "Perfil Desorganizado", imagem: IMG.sansao,
+    alt: "Sansão, homem forte, entre as colunas do templo destruído.",
+    cor: "var(--sansao)", corHex: "#ff4757",
+    descricao: "Sua energia e determinação são grandes qualidades. Criar uma rotina simples pode ajudar a direcioná-las melhor.",
+    descricaoCompleta: "<p>Você tem força, capacidade de gerar renda e um coração grande. O que falta não é dinheiro nem fé: é estrutura. Sem ela, o dinheiro some sem deixar rastro.</p><p>A força de Sansão sempre esteve lá — o que lhe faltou foi domínio próprio. A boa notícia é que ordem se constrói com hábitos pequenos, e você pode começar hoje.</p>",
+    versiculo: "Como cidade derribada, que não tem muros, assim é o homem que não tem domínio próprio.", referencia: "Provérbios 25:28",
+    trilhas: ["Recuperando o Controle", "Do Caos à Ordem", "Mordomia Fiel"],
+    primeiroPasso: "Durante 30 dias, anote tudo o que entra e tudo o que sai. Só isso. Enxergar é o primeiro muro reconstruído." },
+  { id: "neemias", nome: "Neemias", perfil: "Perfil Planejador", imagem: IMG.neemias,
+    alt: "Neemias segurando um pergaminho com o projeto das muralhas de Jerusalém.",
+    cor: "var(--neemias)", corHex: "#a855f7",
+    descricao: "Você tende a pensar com estratégia, organizar etapas e transformar objetivos em planos concretos.",
+    descricaoCompleta: "<p>Você tende a pensar com estratégia, organizar etapas e transformar objetivos em planos concretos. Assim como Neemias reconstruiu as muralhas de Jerusalém com projeto na mão, você enxerga o caminho antes de caminhar.</p><p>Seu risco é planejar tanto que esquece de agir, ou confiar só na própria força. O próximo nível é incluir Deus no plano e abrir espaço para quem caminha com você — porque muralha nenhuma se ergue sozinha.</p>",
+    versiculo: "Disponhamo-nos e edifiquemos. E fortaleceram as mãos para a boa obra.", referencia: "Neemias 2:18",
+    trilhas: ["Reconstruindo as Muralhas", "Planejamento de Longo Prazo", "Herança Geracional"],
+    primeiroPasso: "Revise seu plano olhando para a próxima geração: proteção, sucessão e quem você está preparando para continuar a obra." }
+];
+
+var PERGUNTAS = [
+  {t:"Quando eu recebo um dinheiro extra inesperado, a primeira coisa que eu faço é…", dimensao:"Controle", a:[
+    {txt:"Comprar algo que eu estava querendo", p:"prodigo"},
+    {txt:"Nem sei dizer: o dinheiro acaba sumindo", p:"sansao"},
+    {txt:"Guardar, por segurança", p:"jose"},
+    {txt:"Dar o destino que o meu plano já previa", p:"neemias"}]},
+  {t:"Sobre o meu orçamento mensal, eu…", dimensao:"Controle", a:[
+    {txt:"Não faço orçamento", p:"sansao"},
+    {txt:"Faço, mas não sigo", p:"prodigo"},
+    {txt:"Faço e sigo em parte", p:"jose"},
+    {txt:"Faço e sigo com rigor", p:"neemias"}]},
+  {t:"Quando o assunto é compra por impulso, eu…", dimensao:"Controle", a:[
+    {txt:"Compro e me arrependo depois", p:"sansao"},
+    {txt:"Compro e fico bem, sinto que valeu a pena", p:"prodigo"},
+    {txt:"Compro só quando o valor é baixo", p:"virtuosa"},
+    {txt:"Raramente compro por impulso", p:"neemias"}]},
+  {t:"Quando eu penso nos próximos 5 anos da minha vida financeira, eu…", dimensao:"Planejamento", a:[
+    {txt:"Não penso nisso", p:"prodigo"},
+    {txt:"Tenho apenas ideias vagas", p:"sansao"},
+    {txt:"Tenho alguns planos", p:"virtuosa"},
+    {txt:"Tenho um plano detalhado e sigo", p:"neemias"}]},
+  {t:"Sobre as minhas metas financeiras, eu…", dimensao:"Planejamento", a:[
+    {txt:"Não tenho metas", p:"sansao"},
+    {txt:"Guardo as metas só na cabeça", p:"prodigo"},
+    {txt:"Escrevo as metas, mas não acompanho", p:"jose"},
+    {txt:"Escrevo as metas e acompanho todo mês", p:"neemias"}]},
+  {t:"Se eu perdesse a minha renda por 3 meses, eu…", dimensao:"Planejamento", a:[
+    {txt:"Entraria em crise logo no primeiro mês", p:"sansao"},
+    {txt:"Passaria aperto em poucas semanas", p:"prodigo"},
+    {txt:"Teria reserva para 1 a 2 meses", p:"virtuosa"},
+    {txt:"Teria reserva para 6 meses ou mais", p:"jose"}]},
+  {t:"Hoje, em relação a investimentos, eu…", dimensao:"Investimento", a:[
+    {txt:"Não invisto", p:"prodigo"},
+    {txt:"Guardo apenas na poupança", p:"jose"},
+    {txt:"Tenho alguns investimentos", p:"neemias"},
+    {txt:"Tenho uma carteira diversificada", p:"virtuosa"}]},
+  {t:"Quando eu ouço falar de um investimento novo, eu…", dimensao:"Investimento", a:[
+    {txt:"Penso logo no risco e me afasto", p:"jose"},
+    {txt:"Acho interessante, mas prefiro esperar", p:"jose"},
+    {txt:"Procuro entender melhor como funciona", p:"neemias"},
+    {txt:"Avalio se ele cabe na minha carteira", p:"virtuosa"}]},
+  {t:"Quando eu penso em investir, eu prefiro…", dimensao:"Investimento", a:[
+    {txt:"Resultados no curto prazo (até 1 ano)", p:"prodigo"},
+    {txt:"Resultados no médio prazo (de 1 a 5 anos)", p:"jose"},
+    {txt:"Resultados no longo prazo (mais de 5 anos)", p:"neemias"},
+    {txt:"Não ter um prazo definido", p:"sansao"}]},
+  {t:"Hoje, eu tenho mais dificuldade em…", dimensao:"Disciplina", a:[
+    {txt:"Controlar os meus gastos", p:"prodigo"},
+    {txt:"Conseguir poupar", p:"sansao"},
+    {txt:"Começar a investir", p:"jose"},
+    {txt:"Planejar o longo prazo", p:"virtuosa"}]},
+  {t:"Em relação ao dízimo e às ofertas, eu…", dimensao:"Disciplina", a:[
+    {txt:"Ainda não contribuo", p:"sansao"},
+    {txt:"Contribuo de vez em quando", p:"prodigo"},
+    {txt:"Entrego o dízimo regularmente", p:"jose"},
+    {txt:"Entrego o dízimo e também faço ofertas", p:"virtuosa"}]},
+  {t:"Quando eu estabeleço uma meta financeira, eu…", dimensao:"Disciplina", a:[
+    {txt:"Raramente cumpro", p:"sansao"},
+    {txt:"Cumpro de vez em quando", p:"prodigo"},
+    {txt:"Cumpro com esforço", p:"jose"},
+    {txt:"Cumpro com consistência", p:"neemias"}]},
+  {t:"Para mim, o dinheiro serve principalmente para eu…", dimensao:"Propósito", a:[
+    {txt:"Curtir a vida", p:"prodigo"},
+    {txt:"Ter segurança", p:"jose"},
+    {txt:"Crescer e multiplicar", p:"virtuosa"},
+    {txt:"Deixar um legado", p:"neemias"}]},
+  {t:"Quando eu penso em riqueza, a primeira palavra que me vem à mente é…", dimensao:"Propósito", a:[
+    {txt:"Luxo", p:"prodigo"},
+    {txt:"Segurança", p:"jose"},
+    {txt:"Responsabilidade", p:"virtuosa"},
+    {txt:"Legado", p:"neemias"}]},
+  {t:"Quando eu sonho com o meu futuro financeiro, eu desejo…", dimensao:"Propósito", a:[
+    {txt:"Ter liberdade", p:"prodigo"},
+    {txt:"Viver sem dívidas", p:"sansao"},
+    {txt:"Construir patrimônio", p:"virtuosa"},
+    {txt:"Impactar a minha família e a minha comunidade", p:"neemias"}]}
+];
+
+var TRILHA = [
+  {dia:1, titulo:"Sua história com o dinheiro", reflexao:"Antes de mudar as finanças, entenda como você chegou até aqui. A relação com o dinheiro nasce na história, nas crenças e nos hábitos.", tarefa:"Escreva 3 memórias marcantes sobre dinheiro (boas ou ruins) e o que cada uma te ensinou."},
+  {dia:2, titulo:"Deus é o dono de tudo", reflexao:"Do Senhor é a terra e tudo o que nela há (Salmo 24:1). Somos mordomos, não donos. Isso muda tudo.", tarefa:"Releia o Salmo 24 e escreva uma frase: 'Se tudo é de Deus, então eu administro ____.'"},
+  {dia:3, titulo:"Dízimo e generosidade", reflexao:"Trazei todos os dízimos à casa do tesouro (Malaquias 3:10). O dízimo não é taxa; é reconhecimento de quem provê.", tarefa:"Separe hoje o seu dízimo (ou oferta) antes de qualquer outro gasto."},
+  {dia:4, titulo:"Orçamento: enxergar para governar", reflexao:"Qual de vós, querendo edificar uma torre, não se assenta primeiro a calcular o custo? (Lucas 14:28).", tarefa:"Anote tudo o que entra e tudo o que sai neste mês. Só enxergar já transforma."},
+  {dia:5, titulo:"Reserva de emergência", reflexao:"O prudente vê o mal e esconde-se (Provérbios 22:3). Reserva é obediência, não medo.", tarefa:"Defina uma meta de reserva (de 3 a 6 meses de despesas) e abra uma conta só para ela."},
+  {dia:6, titulo:"Dívidas sob controle", reflexao:"O rico domina sobre os pobres, e o que toma emprestado é servo do que empresta (Provérbios 22:7).", tarefa:"Liste todas as dívidas com juros, do menor saldo para o maior, e pague uma a mais neste mês."},
+  {dia:7, titulo:"Investir com propósito", reflexao:"Um deu cinco talentos... negociai até que eu venha (Lucas 19:13). O crescimento é parte da mordomia.", tarefa:"Escolha um investimento simples (Tesouro, CDB ou semelhante) e aplique sua primeira fração."}
+];
+
+var DESAFIO = [
+  {tema:"Gratidão", tarefa:"Liste 5 coisas boas que você tem hoje e agradeça por cada uma delas.", versiculo:"Em tudo dai graças", referencia:"1 Tessalonicenses 5:18"},
+  {tema:"Simplicidade", tarefa:"Cozinhe em casa hoje em vez de pedir comida.", versiculo:"Considerai os lírios do campo", referencia:"Mateus 6:28"},
+  {tema:"Governo dos gastos", tarefa:"Anote tudo o que gastou hoje, até o menor centavo.", versiculo:"Sabe diligentemente o estado das tuas ovelhas", referencia:"Provérbios 27:23"},
+  {tema:"Dízimo primeiro", tarefa:"Separe o dízimo antes de qualquer outro gasto.", versiculo:"Honra ao Senhor com os teus bens", referencia:"Provérbios 3:9"},
+  {tema:"Reserva", tarefa:"Transfira hoje um valor, por menor que seja, para a sua reserva.", versiculo:"O prudente vê o mal e esconde-se", referencia:"Provérbios 22:3"},
+  {tema:"Planejamento", tarefa:"Planeje as refeições da semana antes de ir ao mercado.", versiculo:"Qual de vós, querendo edificar, não se assenta primeiro a calcular o custo?", referencia:"Lucas 14:28"},
+  {tema:"Cortar excessos", tarefa:"Reveja uma assinatura ou gasto automático que você não usa e cancele.", versiculo:"Melhor é o pouco com o temor do Senhor", referencia:"Provérbios 15:16"},
+  {tema:"Escrever a meta", tarefa:"Escreva sua meta financeira do mês e cole onde você veja todos os dias.", versiculo:"Escreve a visão e torna-a bem legível", referencia:"Habacuque 2:2"},
+  {tema:"Generosidade", tarefa:"Separe hoje um valor para ofertar ou ajudar alguém.", versiculo:"Mais bem-aventurada coisa é dar do que receber", referencia:"Atos 20:35"},
+  {tema:"Sair das dívidas", tarefa:"Liste todas as dívidas, do menor para o maior saldo, e pague um valor extra na menor.", versiculo:"O que toma emprestado é servo do que empresta", referencia:"Provérbios 22:7"},
+  {tema:"Pesquisa antes de comprar", tarefa:"Antes de comprar algo, pesquise o preço em pelo menos 2 lugares.", versiculo:"O simples crê em cada palavra, mas o prudente atenta para os seus passos", referencia:"Provérbios 14:15"},
+  {tema:"Desapego", tarefa:"Venda hoje algo que está parado ou doe o que você não usa mais.", versiculo:"Vendei o que tendes e dai esmolas", referencia:"Lucas 12:33"},
+  {tema:"Transparência", tarefa:"Reveja seus extratos do mês e anote o que você não reconhece.", versiculo:"O coração do homem planeja o seu caminho", referencia:"Provérbios 16:9"},
+  {tema:"Um só senhor", tarefa:"Cancele um gasto automático que não honra a Deus.", versiculo:"Ninguém pode servir a dois senhores", referencia:"Mateus 6:24"},
+  {tema:"Fidelidade no pouco", tarefa:"Cozinhe em casa e guarde o que economizou.", versiculo:"Quem é fiel no pouco, também é fiel no muito", referencia:"Lucas 16:10"},
+  {tema:"Zerar pendências", tarefa:"Pague uma conta em dia e evite juros desnecessários.", versiculo:"A ninguém devais coisa alguma, a não ser o amor", referencia:"Romanos 13:8"},
+  {tema:"Oferta com alegria", tarefa:"Contribua hoje com um valor que brote do seu coração.", versiculo:"Cada um contribua segundo propôs no seu coração", referencia:"2 Coríntios 9:7"},
+  {tema:"Pagar o devido", tarefa:"Pague hoje o que você já deve a alguém — comece pelo menor valor.", versiculo:"Não retenhas o bem a quem é devido", referencia:"Provérbios 3:27"},
+  {tema:"Lazer sem consumo", tarefa:"Caminhe 20 minutos em vez de gastar para se distrair.", versiculo:"Tudo quanto fizerdes, fazei-o de todo o coração", referencia:"Colossenses 3:23"},
+  {tema:"Falar a meta", tarefa:"Leia sua meta financeira em voz alta, como declaração de fé.", versiculo:"A boca fala do que está cheio o coração", referencia:"Mateus 12:34"},
+  {tema:"Pagar à vista", tarefa:"Hoje não parcele nada: se for comprar, pague à vista.", versiculo:"Melhor é o pouco com justiça", referencia:"Provérbios 16:8"},
+  {tema:"Juntar no verão", tarefa:"Faça uma transferência automática para a poupança hoje.", versiculo:"O que ajunta no verão é filho sábio", referencia:"Provérbios 10:5"},
+  {tema:"Repartir com sabedoria", tarefa:"Divida o que ganhou hoje em partes: Deus, futuro, contas e lazer.", versiculo:"Reparte com sete, e ainda até com oito", referencia:"Eclesiastes 11:2"},
+  {tema:"Tesouro no lugar certo", tarefa:"Reveja seu plano de celular/internet e reduza onde der.", versiculo:"Onde estiver o vosso tesouro, aí estará o vosso coração", referencia:"Mateus 6:21"},
+  {tema:"Herança", tarefa:"Pense em um bem ou conhecimento que você quer deixar para seus filhos.", versiculo:"O homem de bem deixa uma herança aos filhos", referencia:"Provérbios 13:22"},
+  {tema:"Integridade", tarefa:"Confira se há alguma cobrança indevida e corrija com honestidade.", versiculo:"Melhor é o pobre que anda na sua integridade", referencia:"Provérbios 19:1"},
+  {tema:"Trabalho diligente", tarefa:"Faça hoje uma tarefa que gera renda com excelência.", versiculo:"A mão diligente enriquece", referencia:"Provérbios 10:4"},
+  {tema:"Negociar talentos", tarefa:"Reinvista hoje um valor que os seus investimentos renderam.", versiculo:"Negociai até que eu venha", referencia:"Lucas 19:13"},
+  {tema:"Comunidade", tarefa:"Ajude alguém com um conselho financeiro ou uma ação prática.", versiculo:"Levai as cargas uns dos outros", referencia:"Gálatas 6:2"},
+  {tema:"Celebração", tarefa:"Revise seus 30 dias e escreva o que Deus fez com a sua vida financeira.", versiculo:"Fiel é o que vos chama", referencia:"1 Tessalonicenses 5:24"}
+];
+
+var LS = {
+  get: function(k, def){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; }catch(e){ return def; } },
+  set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+var estado = LS.get("sfb-v3-v2", {
+plano: "Freemium",
+codigo: "",
+perfilId: null,
+trilha: {},
+desafio: {},
+contatos: []
+});
+
+function diaEstaDisponivel(dia){
+if (dia === 1) return true;
+return !!estado.trilha[dia - 1];
+}
+
+function podeUsarTrilhaCompleta(){
+return estado.plano === "Prata" || estado.plano === "Ouro";
+}
+
+function mostrarBannerDemo(plano){
+  document.body.classList.add("demo-ativo");
+  var b = document.createElement("div");
+  b.className = "demo-banner";
+  b.textContent = "🔓 Demonstração — Plano " + plano + " liberado";
+  var app = document.querySelector(".app");
+  if (app) app.insertBefore(b, app.firstChild);
+}
+(function aplicarModoDemo(){
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("demo") === "ouro") {
+    estado.plano = "Ouro";
+    estado.codigo = CONFIG.demoOuro;
+    salvarEstado();
+    mostrarBannerDemo("Ouro");
+  } else if (params.get("demo") === "prata") {
+    estado.plano = "Prata";
+    estado.codigo = CONFIG.demoPrata;
+    salvarEstado();
+    mostrarBannerDemo("Prata");
+  }
+})();
+
+function salvarEstado(){ LS.set("sfb-v3-v2", estado); atualizarPlanoAtual(); }
+function atualizarPlanoAtual(){
+  var t = document.getElementById("plano-atual-texto");
+  if (t) t.textContent = estado.plano + (estado.plano === "Freemium" ? " — você ainda não liberou Prata ou Ouro." : " — acesso liberado.");
+}
+
+function mostrarView(id){
+  document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("on"); });
+  document.getElementById("view-" + id).classList.add("on");
+  document.querySelectorAll(".pill").forEach(function(p){ p.classList.toggle("on", p.getAttribute("data-view") === id); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll(".pill").forEach(function(p){
+  p.addEventListener("click", function(){
+    var id = p.getAttribute("data-view");
+    if (id === "contatos" && CONFIG.adminSenha) {
+      var s = prompt("Senha da área de clientes:");
+      if (s !== CONFIG.adminSenha) { alert("Senha incorreta."); return; }
+    }
+    mostrarView(id);
+    if (id === "jornada") montarJornada();
+    if (id === "contatos") listarContatos();
+    if (id === "planos") atualizarPlanoAtual();
+  });
+});
+
+function toast(msg){ var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+function whatsApp(msg){ window.open("https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(msg), "_blank"); }
+function fmt(n){ return (Math.round(n*100)/100).toLocaleString("pt-BR",{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function esc(s){ return String(s||"").replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+
+function renderHomeCharacters(){
+  var container = document.querySelector(".characters-row");
+  if (!container) return;
+  container.innerHTML = PERFIS.map(function(p){
+    return '<button class="character-btn" type="button" aria-pressed="false" ' +
+      'aria-label="Ver perfil de ' + esc(p.nome) + ' — ' + esc(p.perfil) + '" ' +
+      'onclick="mostrarResultadoPorId(\'' + p.id + '\')" ' +
+      'style="--perfil-cor:' + p.cor + '">' +
+      '<div class="thumb"><img src="' + p.imagem + '" alt="' + esc(p.alt) + '" loading="lazy" /></div>' +
+      '<span class="char-name">' + esc(p.nome) + '</span>' +
+      '</button>';
+  }).join("");
+}
+
+function mostrarResultadoPorId(id){
+  var perfil = PERFIS.find(function(p){ return p.id === id; });
+  if (!perfil) return;
+  estado.perfilId = perfil.id;
+  salvarEstado();
+  renderResultado(perfil);
+  mostrarView("resultado");
+}
+
+function renderResultado(perfil){
+  var v = document.getElementById("view-resultado");
+  var html = '<div class="result-stage" style="--perfil-cor:' + perfil.cor + '">';
+  html += '<div class="result-content">';
+  html += '<div class="result-hero" role="img" aria-label="' + esc(perfil.alt) + '" style="background-image:url(\'' + perfil.imagem + '\')">';
+  html += '<div class="result-hero-overlay">';
+  html += '<div class="result-call float-up">Seu perfil financeiro bíblico é</div>';
+  html += '<h2 class="result-name float-up-delayed">' + esc(perfil.nome) + '</h2>';
+  html += '<div class="result-label float-up">' + esc(perfil.perfil) + '</div>';
+  html += '</div>';
+  html += '</div>';
+  html += '<div class="result-texts">';
+  html += '<div class="result-desc float-up-delayed">' + perfil.descricaoCompleta + '</div>';
+  html += '<div class="profile-selector" role="group" aria-label="Alternar entre perfis">';
+  PERFIS.forEach(function(p){
+    var ativo = p.id === perfil.id ? 'aria-pressed="true"' : 'aria-pressed="false"';
+    html += '<button type="button" ' + ativo + ' ' +
+      'onclick="mostrarResultadoPorId(\'' + p.id + '\')" ' +
+      'style="--perfil-cor:' + p.cor + '">' +
+      esc(p.nome) + '</button>';
+  });
+  html += '</div>';
+  html += '<div class="card verse-card">';
+  html += '<blockquote>"' + esc(perfil.versiculo) + '"<br><span class="small" style="color:' + perfil.cor + ';font-weight:700;display:block;margin-top:.4rem">— ' + esc(perfil.referencia) + '</span></blockquote>';
+  html += '</div>';
+  html += '<div class="card"><h3 class="serif" style="color:' + perfil.cor + ';margin-bottom:.6rem">📘 Trilhas recomendadas</h3>';
+  html += '<ul class="trilhas-list">';
+  perfil.trilhas.forEach(function(t){ html += '<li><span>' + esc(t) + '</span></li>'; });
+  html += '</ul></div>';
+  html += '<div class="card primeiro-passo"><h3 class="serif" style="margin-bottom:.4rem">🎯 Primeiro passo hoje</h3>';
+  html += '<p class="small" style="line-height:1.6">' + esc(perfil.primeiroPasso) + '</p></div>';
+  html += '<div class="result-actions">';
+  html += '<button class="btn btn-gold" onclick="mostrarView(\'jornada\');montarJornada()">Continuar em Minha Jornada →</button>';
+  if (estado.plano === "Prata" || estado.plano === "Ouro") {
+    html += '<button class="btn btn-line btn-sm" onclick="mostrarOrcamento()">Importar orçamento (CSV)</button>';
+  } else {
+    html += '<button class="btn btn-line btn-sm" onclick="mostrarView(\'planos\')">🔒 Orçamento — libere no Prata/Ouro</button>';
+  }
+  html += '</div>';
+  html += '</div>';
+  html += '</div>';
+  html += '</div>';
+  v.innerHTML = html;
+}
+
+var respostas = [];
+function mostrarDiagnostico(){ respostas = []; mostrarView("diagnostico"); renderizarPergunta(0); }
+function renderizarPergunta(i){
+  var v = document.getElementById("view-diagnostico");
+  if (i >= PERGUNTAS.length) { finalizarDiagnostico(); return; }
+  var q = PERGUNTAS[i];
+  var html = '<button class="back" onclick="mostrarView(\'home\')">← Voltar</button>';
+  html += '<div class="section-title">' + esc(q.dimensao) + ' · ' + (i+1) + ' de ' + PERGUNTAS.length + '</div>';
+  html += '<div class="progress"><i style="width:' + ((i/PERGUNTAS.length)*100) + '%"></i></div>';
+  html += '<h2 class="serif" style="margin:.9rem 0;color:var(--ink);font-size:1.6rem">' + esc(q.t) + '</h2>';
+  q.a.forEach(function(a,idx){
+    html += '<button class="btn btn-line" style="margin-bottom:.55rem;text-align:left;justify-content:flex-start" onclick="responder(\'' + a.p + '\')"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--gold);font-weight:700;margin-right:.5rem">' + String.fromCharCode(65+idx) + '</span>' + esc(a.txt) + '</button>';
+  });
+  v.innerHTML = html;
+}
+function responder(perfilId){ respostas.push(perfilId); renderizarPergunta(respostas.length); }
+function finalizarDiagnostico(){
+  var cont = {};
+  respostas.forEach(function(p){ cont[p] = (cont[p]||0) + 1; });
+  var max = 0, escolhido = null;
+  for (var k in cont){ if (cont[k] > max){ max = cont[k]; escolhido = k; } }
+  mostrarResultadoPorId(escolhido);
+}
+
+function mostrarOrcamento(){
+  if (estado.plano !== "Prata" && estado.plano !== "Ouro") {
+    toast("Disponível nos planos Prata e Ouro.");
+    mostrarView("planos");
+    return;
+  }
+  var v = document.getElementById("view-orcamento");
+  v.innerHTML = '<button class="back" onclick="mostrarView(\'jornada\');montarJornada()">← Voltar</button>' +
+    '<div class="section-title">Orçamento por CSV</div>' +
+    '<div class="card"><p class="small muted">Exporte o extrato do seu banco em CSV e importe aqui.</p></div>' +
+    '<div class="card center">' +
+    '<label style="text-align:left">Arquivo CSV</label>' +
+    '<input type="file" id="csv-file" accept=".csv,text/csv" />' +
+    '<button class="btn btn-primary" style="margin-top:.6rem" onclick="lerCSV()">Importar e analisar</button></div>' +
+    '<div id="csv-resultado"></div>';
+  mostrarView("orcamento");
+}
+function lerCSV(){
+  var f = document.getElementById("csv-file").files[0];
+  var out = document.getElementById("csv-resultado");
+  if (!f){ alert("Escolha um arquivo CSV."); return; }
+  var reader = new FileReader();
+  reader.onload = function(e){
+    try {
+      var linhas = e.target.result.split(/\r?\n/).filter(function(l){ return l.trim().length > 0; });
+      var entradas = [], saidas = [], desconhecido = 0;
+      linhas.forEach(function(linha){
+        var cols = parseLinhaCSV(linha);
+        if (cols.length < 2) return;
+        var valor = extrairValor(cols);
+        if (valor === null){ desconhecido++; return; }
+        if (valor >= 0) entradas.push(valor); else saidas.push(Math.abs(valor));
+      });
+      var totalIn = entradas.reduce(function(a,b){return a+b;},0);
+      var totalOut = saidas.reduce(function(a,b){return a+b;},0);
+      var saldo = totalIn - totalOut;
+      out.innerHTML = '<div class="card"><h3 class="serif" style="color:var(--gold)">Resumo</h3>' +
+        '<p>Entradas: <b style="color:#6bcf7f">R$ ' + fmt(totalIn) + '</b> (' + entradas.length + ')</p>' +
+        '<p>Saídas: <b style="color:#ff6b6b">R$ ' + fmt(totalOut) + '</b> (' + saidas.length + ')</p>' +
+        '<p>Saldo: <b>' + (saldo >= 0 ? '<span style="color:#6bcf7f">' : '<span style="color:#ff6b6b">') + 'R$ ' + fmt(saldo) + '</span></b></p>' +
+        (desconhecido ? '<p class="small muted">' + desconhecido + ' linha(s) não reconhecidas.</p>' : '') +
+        '</div>';
+    } catch(err){ out.innerHTML = '<p class="muted">Não consegui ler o arquivo.</p>'; }
+  };
+  reader.readAsText(f);
+}
+function parseLinhaCSV(linha){
+  var res = [], atual = "", entreAspas = false;
+  for (var i=0;i<linha.length;i++){
+    var c = linha[i];
+    if (entreAspas){ if (c === '"'){ if (linha[i+1] === '"'){ atual += '"'; i++; } else entreAspas = false; } else atual += c; }
+    else { if (c === '"') entreAspas = true; else if (c === ',' || c === ';'){ res.push(atual); atual = ""; } else atual += c; }
+  }
+  res.push(atual);
+  return res;
+}
+function extrairValor(cols){
+  for (var i=0;i<cols.length;i++){
+    var s = String(cols[i]).replace(/R\$\s?/i,"").replace(/\./g,"").replace(",",".").trim();
+    if (/^-?\d+(\.\d+)?$/.test(s)) return parseFloat(s);
+  }
+  return null;
+}
+
+function comprar(plano){
+  var url = plano === "prata" ? CONFIG.linkPrata : CONFIG.linkOuro;
+  window.open(url, "_blank");
+  toast("Redirecionando ao Asaas…");
+}
+function abrirCodigoAcesso(){
+  var v = document.getElementById("view-codigo");
+  v.innerHTML = '<button class="back" onclick="mostrarView(\'home\')">← Voltar</button>' +
+    '<div class="section-title">Código de acesso</div>' +
+    '<div class="card">' +
+    '<p class="small muted">Formato: SFB-PRA-0000 ou SFB-OUR-0000.</p>' +
+    '<label>Código</label><input id="codigo-input" placeholder="SFB-PRA-0000" autocapitalize="characters" />' +
+    '<button class="btn btn-primary" style="margin-top:.7rem" onclick="validarCodigo()">Validar código</button>' +
+    '</div><div id="codigo-resultado"></div>';
+  mostrarView("codigo");
+}
+function validarCodigo(){
+  var codigo = (document.getElementById("codigo-input").value || "").trim().toUpperCase();
+  var out = document.getElementById("codigo-resultado");
+  if (!codigo){ out.innerHTML = '<p class="muted">Digite um código.</p>'; return; }
+  var planoLocal = codigo.indexOf("SFB-PRA-") === 0 ? "Prata" : (codigo.indexOf("SFB-OUR-") === 0 ? "Ouro" : null);
+  if (sbPronto) {
+    sb.from("codigos_acesso").select("*").eq("codigo", codigo).single().then(function(res){
+      if (res.error || !res.data) { out.innerHTML = '<p style="color:#ff6b6b">Código não encontrado.</p>'; return; }
+      var r = res.data;
+      if (r.status !== "Disponivel") { out.innerHTML = '<p style="color:#ff6b6b">Este código já foi usado.</p>'; return; }
+      liberar(r.plano, codigo, out);
+    }).catch(function(){ out.innerHTML = '<p style="color:#ff6b6b">Código não encontrado.</p>'; });
+  } else {
+    if (planoLocal) liberar(planoLocal, codigo, out);
+    else out.innerHTML = '<p style="color:#ff6b6b">Código não encontrado.</p>';
+  }
+}
+function liberar(plano, codigo, out){
+  estado.plano = plano; estado.codigo = codigo; salvarEstado();
+  if (sbPronto) sb.from("codigos_acesso").update({status:"Usado", cliente: estado.perfilId || "Cliente", usado_em: new Date().toISOString()}).eq("codigo", codigo).then(function(){});
+  var html = '<div class="card center" style="border-color:#6bcf7f">' +
+    '<span style="font-size:2.6rem">🎉</span>' +
+    '<h3 class="serif" style="color:#6bcf7f">Plano ' + plano + ' liberado!</h3>' +
+    '<p class="small muted">Bem-vindo(a)!</p>';
+  if (plano === "Ouro") html += '<div class="card" style="margin-top:.6rem;background:rgba(201,162,39,.1)"><p class="small">Cupom: <strong style="color:var(--gold);font-size:1.2rem">' + CONFIG.cupomConsulta + '</strong> (10% off na consulta)</p><button class="btn btn-sm wa" onclick="whatsApp(\'Olá! Tenho o cupom ' + CONFIG.cupomConsulta + '\')">Agendar no WhatsApp</button></div>';
+  html += '<button class="btn btn-primary" onclick="mostrarView(\'jornada\');montarJornada()">Ir para Minha Jornada</button></div>';
+  out.innerHTML = html;
+  atualizarPlanoAtual();
+}
+
+function handleJtabClick(tab){
+  document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("on"); });
+  var btn = document.querySelector('.tab[data-jtab="' + tab + '"]');
+  if (btn) btn.classList.add("on");
+  mostrarJtab(tab);
+}
+function montarJornada(){
+  mostrarView("jornada");
+  mostrarJtab("trilha");
+}
+function mostrarJtab(tab){
+  ["trilha","dizimo","desafio","comunidade"].forEach(function(t){
+    document.getElementById("jtab-" + t).style.display = (t === tab ? "block" : "none");
+  });
+  if (tab === "trilha") montarTrilha();
+  if (tab === "dizimo") montarDizimo();
+  if (tab === "desafio") montarDesafio();
+  if (tab === "comunidade") montarComunidade();
+}
+function podeVerTrilhaCompleta(){ return estado.plano !== "Freemium"; }
+
+function montarTrilha(){
+  var el = document.getElementById("jtab-trilha");
+  var html = '<p class="small muted">Vídeo, reflexão e tarefa prática por dia. Cada dia libera o seguinte.</p>';
+  TRILHA.forEach(function(d){
+    var feito = !!estado.trilha[d.dia];
+    var disponivel = diaEstaDisponivel(d.dia);
+    var requerPlano = (d.dia > 1) && !podeUsarTrilhaCompleta();
+    var bloqueado = !disponivel;
+
+    if (requerPlano && disponivel) {
+      html += '<div class="card" style="opacity:.7;border-color:rgba(201,162,39,.35)">';
+      html += '<h3 class="serif" style="color:var(--gold)">Dia ' + d.dia + ' · ' + esc(d.titulo) + '</h3>';
+      html += '<span class="badge badge-gold">Libere o próximo passo</span> <span class="small muted">Você concluiu o Dia ' + (d.dia-1) + '. Continue com Prata ou Ouro.</span>';
+      html += '<div style="margin-top:.6rem"><button class="btn btn-sm btn-gold" onclick="mostrarView(\'planos\')">Liberar agora</button></div>';
+      html += '</div>';
+    } else if (bloqueado) {
+      html += '<div class="card" style="opacity:.45">';
+      html += '<h3 class="serif" style="color:var(--gold)">Dia ' + d.dia + ' · ' + esc(d.titulo) + '</h3>';
+      html += '<span class="badge badge-gray">🔒 Conclua o Dia ' + (d.dia-1) + '</span>';
+      html += '</div>';
+    } else {
+      html += '<div class="card">';
+      html += '<h3 class="serif" style="color:var(--gold)">Dia ' + d.dia + ' · ' + esc(d.titulo) + '</h3>';
+      html += '<p class="small" style="margin:.4rem 0">' + esc(d.reflexao) + '</p>';
+      html += '<p class="small"><b>Tarefa:</b> ' + esc(d.tarefa) + '</p>';
+      html += '<label class="small" style="margin-top:.6rem"><input type="checkbox" style="width:auto;margin-right:.4rem" ' + (feito ? 'checked' : '') + ' onchange="marcarDia(' + d.dia + ', this.checked)"> Concluí este dia</label>';
+      html += '</div>';
+    }
+  });
+  el.innerHTML = html;
+}
+function marcarDia(dia, val){
+  estado.trilha[dia] = val;
+  salvarEstado();
+  if (val && dia < 7) toast("Dia " + dia + " concluído! Dia " + (dia+1) + " liberado. 👏");
+  else if (val && dia === 7) toast("Parabéns, você concluiu a trilha de 7 dias! 🏆");
+  else toast("Dia " + dia + " desmarcado.");
+  montarTrilha();
+}
+
+function montarDizimo(){
+  var el = document.getElementById("jtab-dizimo");
+  var renda = estado.renda || 0;
+  var html = '<div class="card"><h3 class="serif" style="color:var(--gold)">Calculadora de dízimo</h3>' +
+    '<p class="small muted">"Trazei todos os dízimos à casa do tesouro." — Malaquias 3:10</p>' +
+    '<label>Renda do mês (R$)</label><input type="number" id="renda-input" value="' + (renda || "") + '" placeholder="0.00" />' +
+    '<button class="btn btn-primary" style="margin-top:.7rem" onclick="calcularDizimo()">Calcular</button>' +
+    '<div id="dizimo-resultado" style="margin-top:.8rem"></div></div>';
+  el.innerHTML = html;
+}
+function calcularDizimo(){
+  var renda = parseFloat(document.getElementById("renda-input").value) || 0;
+  estado.renda = renda; salvarEstado();
+  document.getElementById("dizimo-resultado").innerHTML =
+    '<div class="card" style="background:rgba(201,162,39,.1)"><p>Dízimo (10%): <b style="color:var(--gold)">R$ ' + fmt(renda * 0.10) + '</b></p>' +
+    '<p class="small">Oferta sugerida (2%): <b>R$ ' + fmt(renda * 0.02) + '</b></p></div>';
+}
+
+function montarDesafio(){
+  var el = document.getElementById("jtab-desafio");
+  if (estado.plano !== "Prata" && estado.plano !== "Ouro") {
+    el.innerHTML = '<div class="card center" style="margin-top:1rem">' +
+      '<span style="font-size:2.6rem">🔒</span>' +
+      '<h3 class="serif" style="color:var(--gold)">Desafio dos 30 dias</h3>' +
+      '<p class="small muted">Disponível nos planos Prata e Ouro.</p>' +
+      '<button class="btn btn-gold" onclick="mostrarView(\'planos\')">Liberar agora</button></div>';
+    return;
+  }
+  var html = '<p class="small muted">30 dias de atitudes com base bíblica para transformar sua vida financeira. Cada dia traz um tema, um versículo e uma tarefa prática.</p>';
+  html += '<div class="days30">';
+  for (var i=0;i<30;i++){
+    var on = !!estado.desafio[(i+1)];
+    html += '<div class="day30 ' + (on ? 'on' : '') + '" onclick="marcarDesafio(' + (i+1) + ')" role="button" tabindex="0" aria-pressed="' + (on?'true':'false') + '">' + (i+1) + '</div>';
+  }
+  html += '</div>';
+  var concluidos = 0;
+  for (var d=1; d<=30; d++){ if (estado.desafio[d]) concluidos++; }
+  html += '<div class="card" style="margin-top:.8rem"><h3 class="serif" style="color:var(--gold)">Dia de hoje</h3><div id="desafio-detalhe"></div></div>';
+  if (concluidos >= 30) {
+    html += '<div class="card center" style="border-color:var(--gold);background:rgba(201,162,39,.1);margin-top:.8rem">' +
+      '<span style="font-size:2.6rem">🎉</span>' +
+      '<h3 class="serif" style="color:var(--gold)">30 dias concluídos!</h3>' +
+      '<p class="small muted">Você venceu o desafio! Mantenha o hábito e cresça mais:</p>' +
+      '<button class="btn btn-gold" style="margin-top:.6rem" onclick="reiniciarDesafio()">Reiniciar mais 30 dias</button>' +
+      '<button class="btn btn-line" style="margin-top:.5rem" onclick="mostrarView(\'planos\')">Conhecer o plano Ouro</button>' +
+      '</div>';
+  }
+  el.innerHTML = html;
+  var diaDoMes = Math.min(30, Math.max(1, new Date().getDate()));
+  mostrarDesafioDoDia(diaDoMes);
+}
+function mostrarDesafioDoDia(dia){
+  var el = document.getElementById("desafio-detalhe");
+  if (!el) return;
+  var d = DESAFIO[dia-1];
+  var concluido = !!estado.desafio[dia];
+  el.innerHTML = '<span class="badge badge-gold">Dia ' + dia + ' · ' + esc(d.tema) + '</span>' +
+    '<blockquote>"' + esc(d.versiculo) + '"<br><span class="small muted">— ' + esc(d.referencia) + '</span></blockquote>' +
+    '<p class="small"><b>Tarefa:</b> ' + esc(d.tarefa) + '</p>' +
+    '<label class="small" style="margin-top:.6rem"><input type="checkbox" style="width:auto;margin-right:.4rem" ' + (concluido ? 'checked' : '') + ' onchange="marcarDesafio(' + dia + ')"> Concluí este dia</label>';
+}
+function reiniciarDesafio(){
+  if (!confirm("Reiniciar o desafio do zero? Seu progresso atual será zerado.")) return;
+  estado.desafio = {}; salvarEstado(); montarDesafio(); toast("Desafio reiniciado! 🚀");
+}
+function marcarDesafio(d){ estado.desafio[d] = !estado.desafio[d]; salvarEstado(); montarDesafio(); }
+
+function montarComunidade(){
+  var el = document.getElementById("jtab-comunidade");
+  if (estado.plano === "Freemium") {
+    el.innerHTML = '<div class="card center" style="margin-top:1rem">' +
+      '<span style="font-size:2.6rem">🔒</span>' +
+      '<h3 class="serif" style="color:var(--gold)">Comunidade</h3>' +
+      '<p class="small muted">Disponível nos planos Prata e Ouro.</p>' +
+      '<button class="btn btn-gold" onclick="mostrarView(\'planos\')">Liberar agora</button></div>';
+    return;
+  }
+  var html = '<div class="card"><h3 class="serif" style="color:var(--gold)">Comunidade</h3>' +
+    '<p class="small muted">Compartilhe seu testemunho.</p>' +
+    '<label>Seu nome</label><input id="test-nome" placeholder="Como quer aparecer" />' +
+    '<label>Testemunho</label><textarea id="test-texto" placeholder="O que mudou?"></textarea>' +
+    '<button class="btn btn-primary" style="margin-top:.7rem" onclick="enviarTestemunho()">Enviar testemunho</button></div>' +
+    '<div id="testemunhos-lista"></div>';
+  el.innerHTML = html;
+  carregarTestemunhos();
+}
+function enviarTestemunho(){
+  var nome = (document.getElementById("test-nome").value || "Anônimo").trim();
+  var texto = document.getElementById("test-texto").value.trim();
+  if (!texto){ alert("Escreva seu testemunho."); return; }
+  if (sbPronto) {
+    sb.from("testemunhos").insert({nome:nome, texto:texto}).then(function(res){
+      if (res.error){ salvarTestemunhoLocal(nome, texto); } else { toast("Testemunho enviado! 🙌"); carregarTestemunhos(); }
+    });
+  } else salvarTestemunhoLocal(nome, texto);
+}
+function salvarTestemunhoLocal(nome, texto){
+  var list = LS.get("sfb-testemunhos", []);
+  list.unshift({nome:nome, texto:texto});
+  if (list.length > 20) list = list.slice(0,20);
+  LS.set("sfb-testemunhos", list);
+  toast("Testemunho enviado! 🙌");
+  carregarTestemunhos();
+}
+function carregarTestemunhos(){
+  var el = document.getElementById("testemunhos-lista");
+  if (sbPronto) {
+    sb.from("testemunhos").select("*").order("criado_em", {ascending:false}).limit(20).then(function(res){
+      if (res.error){ renderTestemunhos(LS.get("sfb-testemunhos", []), el); } else renderTestemunhos(res.data, el);
+    });
+  } else renderTestemunhos(LS.get("sfb-testemunhos", []), el);
+}
+function renderTestemunhos(list, el){
+  if (!list.length){ el.innerHTML = '<p class="small muted">Nenhum testemunho ainda.</p>'; return; }
+  var html = '<div class="section-title" style="margin-top:1rem">Testemunhos</div>';
+  list.forEach(function(t){ html += '<blockquote>"' + esc(t.texto) + '"<br><span class="small muted">— ' + esc(t.nome) + '</span></blockquote>'; });
+  el.innerHTML = html;
+}
+
+function novoContato(){
+  var el = document.getElementById("contatos-form");
+  el.innerHTML = '<div class="card" style="margin-top:.8rem"><h3 class="serif" style="color:var(--gold)">Novo contato</h3>' +
+    '<label>Nome</label><input id="c-nome" />' +
+    '<label>WhatsApp</label><input id="c-whats" placeholder="5511999999999" />' +
+    '<label>E-mail</label><input id="c-email" type="email" />' +
+    '<label>Plano</label><select id="c-plano"><option>Freemium</option><option>Prata</option><option>Ouro</option></select>' +
+    '<div class="row"><div><label>Data da compra</label><input id="c-compra" type="date" /></div><div><label>Valor pago</label><input id="c-valor" type="number" step="0.01" /></div></div>' +
+    '<label>Forma de pagamento</label><input id="c-pagto" />' +
+    '<label>Código de acesso</label><input id="c-codigo" placeholder="SFB-PRA-0000" />' +
+    '<label>Observações</label><textarea id="c-obs"></textarea>' +
+    '<div class="row" style="margin-top:.7rem"><button class="btn btn-primary" onclick="salvarContato()">Salvar</button><button class="btn btn-line" onclick="document.getElementById(\'contatos-form\').innerHTML=\'\'">Cancelar</button></div>' +
+  '</div>';
+  el.scrollIntoView({behavior:"smooth"});
+}
+function salvarContato(){
+  var c = {
+    nome: document.getElementById("c-nome").value.trim(),
+    whatsapp: document.getElementById("c-whats").value.trim(),
+    email: document.getElementById("c-email").value.trim(),
+    plano: document.getElementById("c-plano").value,
+    data_compra: document.getElementById("c-compra").value,
+    valor_pago: document.getElementById("c-valor").value,
+    forma_pagamento: document.getElementById("c-pagto").value.trim(),
+    codigo_acesso: document.getElementById("c-codigo").value.trim(),
+    observacoes: document.getElementById("c-obs").value.trim(),
+    status: "Ativo"
+  };
+  if (!c.nome){ alert("Informe o nome."); return; }
+  if (sbPronto) {
+    sb.from("contatos").insert({nome:c.nome,whatsapp:c.whatsapp,email:c.email,plano:c.plano,data_compra:c.data_compra||null,valor_pago:parseFloat(c.valor_pago)||null,forma_pagamento:c.forma_pagamento,codigo_acesso:c.codigo_acesso,status:c.status,observacoes:c.observacoes}).then(function(res){
+      if (res.error) addContatoLocal(c);
+      document.getElementById("contatos-form").innerHTML = "";
+      listarContatos();
+      toast("Contato salvo! ✅");
+    });
+  } else { addContatoLocal(c); document.getElementById("contatos-form").innerHTML = ""; listarContatos(); toast("Contato salvo! ✅ (demo)"); }
+}
+function addContatoLocal(c){ c.id = "local-" + Date.now(); estado.contatos.unshift(c); salvarEstado(); }
+function listarContatos(){
+  var el = document.getElementById("contatos-lista");
+  if (sbPronto) {
+    sb.from("contatos").select("*").order("criado_em", {ascending:false}).then(function(res){
+      if (res.error) renderContatos(estado.contatos, el); else renderContatos(res.data, el);
+    });
+  } else renderContatos(estado.contatos, el);
+}
+function renderContatos(list, el){
+  if (!list.length){ el.innerHTML = '<div class="card center"><p class="muted">Nenhum contato ainda.</p></div>'; return; }
+  var html = '<div class="section-title">Contatos (' + list.length + ')</div>';
+  list.forEach(function(c, idx){
+    var contatoId = c.id ? "'" + esc(c.id) + "'" : "'index-" + idx + "'";
+    html += '<div class="card">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center"><b>' + esc(c.nome) + '</b><span class="badge ' + (c.plano === "Prata" ? "badge-gold" : c.plano === "Ouro" ? "badge-green" : "badge-gray") + '">' + esc(c.plano) + '</span></div>' +
+      '<p class="small muted" style="margin:.2rem 0">' + (c.whatsapp ? "📱 " + esc(c.whatsapp) : "") + (c.email ? " · " + esc(c.email) : "") + (c.codigo_acesso ? " · " + esc(c.codigo_acesso) : "") + '</p>' +
+      (c.valor_pago ? '<p class="small">R$ ' + esc(c.valor_pago) + (c.forma_pagamento ? " · " + esc(c.forma_pagamento) : "") + '</p>' : '') +
+      (c.observacoes ? '<p class="small muted">' + esc(c.observacoes) + '</p>' : '') +
+      '<div class="row" style="margin-top:.5rem">' +
+      (c.whatsapp ? '<button class="btn btn-sm wa" onclick="whatsApp(\'Olá ' + esc(c.nome) + '!\')">WhatsApp</button>' : '') +
+      '<button class="btn btn-sm btn-line" onclick="removerContato(' + contatoId + ', ' + idx + ')">Remover</button></div></div>';
+  });
+  el.innerHTML = html;
+}
+function removerContato(id, idx){
+  if (!confirm("Remover este contato?")) return;
+  var isLocal = !id || String(id).indexOf("local-") === 0 || String(id).indexOf("index-") === 0;
+  if (sbPronto && !isLocal) {
+    sb.from("contatos").delete().eq("id", id).then(function(res){
+      listarContatos();
+      toast(res.error ? "Erro ao remover." : "Contato removido.");
+    });
+  } else {
+    estado.contatos.splice(idx,1); salvarEstado(); listarContatos();
+    toast("Contato removido (local).");
+  }
+}
+function exportarContatosCSV(){
+  var dados = estado.contatos;
+  if (sbPronto){
+    sb.from("contatos").select("*").order("criado_em",{ascending:false}).then(function(res){
+      if (!res.error) gerarCSV(res.data);
+      toast("Exportando…");
+    });
+  } else gerarCSV(dados);
+}
+function gerarCSV(list){
+  var cols = ["Nome","WhatsApp","E-mail","Plano","Data da compra","Valor pago","Forma de pagamento","Código de acesso","Status","Observações"];
+  var linhas = [cols];
+  list.forEach(function(c){ linhas.push([c.nome,c.whatsapp,c.email,c.plano,c.data_compra||"",c.valor_pago||"",c.forma_pagamento||"",c.codigo_acesso||"",c.status||"",c.observacoes||""]); });
+  var csv = "\ufeff" + linhas.map(function(l){ return l.map(function(v){ return '"' + String(v==null?"":v).replace(/"/g,'""') + '"'; }).join(","); }).join("\n");
+  var blob = new Blob([csv], {type:"text/csv;charset=utf-8;"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "contatos-sfb.csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  toast("CSV gerado!");
+}
+
+renderHomeCharacters();
+atualizarPlanoAtual();
+if (estado.perfilId) {
+var p = PERFIS.find(function(x){ return x.id === estado.perfilId; });
+if (p) renderResultado(p);
+}
+
+(function modoAdmin(){
+var params = new URLSearchParams(window.location.search);
+if (params.get("admin") === "true") {
+  var btn = document.getElementById("nav-clientes");
+  if (btn) btn.style.display = "";
+}
+})();
+</script>
+</body>
+</html>

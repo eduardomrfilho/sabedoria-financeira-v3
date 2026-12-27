@@ -443,11 +443,11 @@ try {
 } catch (e) { sbPronto = false; }
 
 var IMG = {
-  jose: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O43gXwIMIwJhXhxBl9yOoFNyWt.jpeg?Expires=1798392723&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=R~m220cq~KMLHoC5TcmwxVE0zdFzi7cWlP81Dv~JXny22ljxrzAKep2u4AaMNmRBZjMdUMMCVJUG5K1AK5XjtljLo5w25io6M21K39XV3sLwRwuZRHVOaK5BBP60FiHPdbhmZ9fHd6pmSX5pdfY-vlKuRIXK2kpLNGQ28zlIITK-pVaknXwjU97KJIDRO8d9aZesm2kc9aGsZvkpwcvkTRkEILkjzRIlFU5HQrSvyG5QWqS0uNKD~nSs7CCeUQIapVaU5XbqojrYrN7u2-lC76HD57ZzqG8lVs-azMclQG2XO4YDrNZDmPSx943cYLnGWveYh5SMcD99vUhBs5bI7Q__",
-  neemias: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O43gaQqq4TE52OdhebjfNJNQH3.jpeg?Expires=1798392723&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=LMGBZEibJOwmQ1ko3Kx7K-Jc0hgj7zgAC-VdnV4hTqQ9eLdu66ZkRsjRU0fRfIyYO8JiUIp3oAGf~DbBujaKxJ2P02twm93khA5yliXggBoWhEMn637sgf~cBWQB0OnWqibh3GyfY0i1ZuT-cKbl9Y6Lkj1qZF-H-NW09al34viNicsONtSBX6w62IHzRI-mAnw2nPfXLL2QFGZSbUZu14rrPheKYdMDg5EJQWhCKrah2BgzZqjysa0Fe1xiVf7eSWXFP~CB6egh3VrwTKNXi2XNop6n0o4R7yDTr6kT21PewxGdAMRWLsrq35nBVSJm7MS1V3AeDgHnVZp8hEHC0A__",
-  sansao: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O43gbD6BhHyAHCkVit8zKJvOYL.jpeg?Expires=1798392723&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=jvBCd7PC1LIZ4GXFyWGuFCWbJGQ1wWLdck4n4jgLtoPNtUH8NbmkbVFKIW5RrRHOsSwOXn~pHYhT7dLAGlyiy6aEIsY1xj7rcgu69T9A34ApihiZo-XV8I-cmdXUbzdkhj7B43t7JFZrJlxUvkbVZPGHU9tyhmurSudDpe5CeuFHPspDZFCshBc4GQbwh~MeNEa~GqOvOs8~BtvLs77PyEOE2hGqlzVX4Yacym90-uzbLMZz7J9ImBtPusUrEAN5ptU6udJsJ-LtTnR6mMriFEAOpi5mIhjdB~JXAhubnpi7tAkYWF4h5iujil25o6QKfUe4pTYlp4IrrsFKp-Jj4A__",
-  virtuosa: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O43gQq38EJscUV6OasyTb1dbJR.jpeg?Expires=1798392722&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=OkTwWyBX-X-HkZwFf86ZihOvx5N6gtLuyy52X8pKXmZhEl-EOB6LOaeLws9lII~nD9XGo2MktObi-GUd8uKcdsLGBYL49ZtwiM~9u5SjratxTJWH5jJ68f8L0Q2~Soi6txPUPM7HkufB6LWvdbYzY5uHrWjs~yNjZ7VKaPqGdf7M8zhgRIc9cm51adhMsP-qAqbO3VnkJ0SqcLzwimyuT~MopoCCYdF144BZ6G1P0a9A1ejGUKTefU8Xbsk6szmY8zAjD7D~GxZBI0imLEV4sL73R-UPytauUTPAg8lsoDGVrPcEEE7YU37Yg5qhKT1S5hWUNB-gG0fbGhehcF5iiQ__",
-  prodigo: "https://d31zra5bs5df64.cloudfront.net/prod/3EvSBDlt78EpE833xK2GM8VNAI1/chat/3NaUMvD1bCYyJ3e0zjJlQr0iOrG/3O43gg8fRVMQCtf0fFapZvGNMb3.jpeg?Expires=1798392724&Key-Pair-Id=K2FT0I8VPJSP5H&Signature=Y9rr0fmTsTjkRLhckblj5UXwQj7OP~7ycOj4zRagD1xOV-SsQn0zhRTJDibfqbD-4zG3-eACNKFW~y-NZphcHwwzYLiCaWizN1FctM-OkSaJzz~q~32CI1DScVy94ezxg6JRg3Vyf7HqAY2YLD3SxgSxpsoNgpvEsaNCRUsA8AUTpD9Pn3WSlxth0Dc2G1a0mFfUvfQ-LM6yocBMd47i86flLByxDrX0plms9qwReprlomj3AjNBX3m10~XuOUi0VedX8PTuYU9cIfON0ZLmMpPq-h8rboXWeGFfb2QrBYzXJVUZZL2r5eWWzvmf30ouKOnEs8riX149covdWkyNYg__",
+  jose: "./Josedoegito.JPEG",
+  neemias: "./Neemias.JPEG",
+  sansao: "./Sansao.JPEG",
+  virtuosa: "./Mulhervirtuosa.JPEG",
+  prodigo: "./Filhoprodigo.JPEG",
 };
 
 var PERFIS = [
@@ -604,7 +604,7 @@ var DESAFIO = [
   {tema:"Falar a meta", tarefa:"Leia sua meta financeira em voz alta, como declaração de fé.", versiculo:"A boca fala do que está cheio o coração", referencia:"Mateus 12:34"},
   {tema:"Pagar à vista", tarefa:"Hoje não parcele nada: se for comprar, pague à vista.", versiculo:"Melhor é o pouco com justiça", referencia:"Provérbios 16:8"},
   {tema:"Juntar no verão", tarefa:"Faça uma transferência automática para a poupança hoje.", versiculo:"O que ajunta no verão é filho sábio", referencia:"Provérbios 10:5"},
-  {tema:"Repartir com sabedoria", tarefa:"Divida o que ganhou hoje em partes: Deus, futuro, contas e lazer.", versiculo:"Reparte com sete, e ainda até com oito", referencia:"Eclesiastes 11:2"},
+  {tema:"Repartir com sabedoria", tarefa:"Divida o que ganhou hoje em partes: Deus, futuro, contas e lazer.", versiculo:"Reparti com sete, e ainda até com oito", referencia:"Eclesiastes 11:2"},
   {tema:"Tesouro no lugar certo", tarefa:"Reveja seu plano de celular/internet e reduza onde der.", versiculo:"Onde estiver o vosso tesouro, aí estará o vosso coração", referencia:"Mateus 6:21"},
   {tema:"Herança", tarefa:"Pense em um bem ou conhecimento que você quer deixar para seus filhos.", versiculo:"O homem de bem deixa uma herança aos filhos", referencia:"Provérbios 13:22"},
   {tema:"Integridade", tarefa:"Confira se há alguma cobrança indevida e corrija com honestidade.", versiculo:"Melhor é o pobre que anda na sua integridade", referencia:"Provérbios 19:1"},

@@ -12,7 +12,7 @@
   --gold:#e8c547; --primary:#c9a227; --line:rgba(201,162,39,.2);
   --radius:18px;
   --jose:#4a9eff; --prodigo:#ff8c42; --virtuosa:#6bcf7f; --sansao:#ff4757; --neemias:#a855f7;
-  --perfil-cor:var(--jose);
+  --perfil-cor:var(--prodigo);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -43,6 +43,7 @@ label{font-size:.78rem;font-weight:600;color:var(--muted);display:block;margin:.
 .btn-dark{background:#6d540f;color:#fff}
 .btn-line{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .btn-sm{width:auto;padding:.5rem .8rem;font-size:.85rem}
+.btn-outline-gold{border:1.5px solid var(--gold);color:var(--gold);background:transparent}
 
 .hero{padding:1.2rem 0 .3rem;text-align:center}
 .hero .tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;margin-bottom:.4rem;padding:.4rem 1rem;border:1px solid var(--line);border-radius:999px;background:rgba(201,162,39,.05)}
@@ -51,23 +52,12 @@ label{font-size:.78rem;font-weight:600;color:var(--muted);display:block;margin:.
 .hero p{color:var(--muted);margin-top:.8rem;font-size:.95rem;max-width:400px;margin-left:auto;margin-right:auto}
 
 .characters-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;margin-top:1rem}
-.character-btn{
-  display:flex;flex-direction:column;align-items:center;gap:.35rem;
-  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
-  padding:.5rem .3rem;cursor:pointer;transition:border-color .2s, transform .15s;
-  position:relative;
-}
+.character-btn{display:flex;flex-direction:column;align-items:center;gap:.35rem;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:.5rem .3rem;cursor:pointer;transition:border-color .2s,transform .15s;position:relative}
 .character-btn:hover{border-color:var(--perfil-cor)}
 .character-btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.character-btn[aria-pressed="true"]{border-color:var(--perfil-cor);box-shadow:0 0 0 3px color-mix(in srgb, var(--perfil-cor) 30%, transparent)}
-.character-btn .thumb{
-  width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;
-  background:#0a0e1a;
-}
-.character-btn .thumb img{
-  width:100%;height:100%;object-fit:cover;object-position:center 25%;
-  display:block;
-}
+.character-btn[aria-pressed="true"]{border-color:var(--perfil-cor);box-shadow:0 0 0 3px color-mix(in srgb,var(--perfil-cor) 30%,transparent)}
+.character-btn .thumb{width:100%;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:#0a0e1a}
+.character-btn .thumb img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
 .character-btn .char-name{font-size:.65rem;color:var(--muted);text-align:center;line-height:1.2;font-weight:600}
 
 .section-title{font-size:1rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:1rem 0 .5rem}
@@ -118,145 +108,129 @@ label{font-size:.78rem;font-weight:600;color:var(--muted);display:block;margin:.
 blockquote{background:var(--card);border-left:3px solid var(--gold);padding:.8rem;border-radius:8px;margin:.4rem 0;font-style:italic;color:var(--ink)}
 .wa{background:#25D366;color:#fff}
 
-.result-stage{
-  position:relative;
-  min-height:100%;
-  padding:0 0 2rem;
-  overflow:hidden;
-}
-.result-stage::before{
-  content:"";
-  position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% 30%, color-mix(in srgb, var(--perfil-cor) 22%, transparent) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 40% at 50% 80%, color-mix(in srgb, var(--perfil-cor) 12%, transparent) 0%, transparent 60%),
-    var(--bg);
-  animation:breath 8s ease-in-out infinite alternate;
-  z-index:0;
-}
-@keyframes breath{
-  0%{opacity:.85;transform:scale(1)}
-  100%{opacity:1;transform:scale(1.03)}
-}
-@media (prefers-reduced-motion: reduce){
-  .result-stage::before{animation:none}
-  .float-up,.float-up-delayed{animation:none!important;transform:none!important}
-}
-.result-content{
-  position:relative;z-index:1;
-  display:flex;flex-direction:column;
-}
-.result-hero{
-  position:relative;
-  width:100%;
-  border-radius:var(--radius);
-  overflow:hidden;
-  background:#05070f center top/cover no-repeat fixed;
-  aspect-ratio:16/10;
-}
-.result-hero::after{
-  content:"";
-  position:absolute;inset:0;
-  background:linear-gradient(180deg,
-    rgba(5,7,15,0) 0%,
-    rgba(5,7,15,0.15) 45%,
-    rgba(5,7,15,0.75) 75%,
-    rgba(5,7,15,0.95) 100%);
-  pointer-events:none;
-}
-.result-hero-overlay{
-  position:absolute;left:0;right:0;bottom:0;
-  padding:1.2rem 1.4rem 1.6rem;
-  text-align:center;
-  z-index:2;
-}
-.result-call{
-  font-size:.72rem;font-weight:800;letter-spacing:.22em;
-  text-transform:uppercase;color:rgba(245,240,227,.85);
-  margin-bottom:.5rem;
-  text-shadow:0 2px 8px rgba(0,0,0,.6);
-}
-.result-name{
-  font-family:Georgia,serif;
-  font-size:clamp(2.4rem,9vw,4.5rem);
-  line-height:1;
-  color:var(--perfil-cor);
-  font-weight:700;
-  letter-spacing:.02em;
-  text-shadow:0 4px 24px rgba(0,0,0,.7);
-  margin-bottom:.7rem;
-}
-.result-label{
-  display:inline-block;
-  font-size:.9rem;font-weight:700;
-  padding:.45rem 1.1rem;
-  border-radius:999px;
-  background:var(--perfil-cor);
-  color:#1a1a1a;
-}
-.result-texts{
-  display:flex;flex-direction:column;gap:.6rem;
-  padding:1.4rem .2rem 0;
-}
-.result-desc{
-  font-size:1.05rem;line-height:1.65;color:var(--ink);
-  margin-top:.3rem;
-}
+/* RESULTADO */
+.result-stage{position:relative;min-height:100%;padding:0 0 2rem;overflow:hidden}
+.result-stage::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 50% at 50% 30%,color-mix(in srgb,var(--perfil-cor) 22%,transparent) 0%,transparent 70%),radial-gradient(ellipse 60% 40% at 50% 80%,color-mix(in srgb,var(--perfil-cor) 12%,transparent) 0%,transparent 60%),var(--bg);animation:breath 8s ease-in-out infinite alternate;z-index:0}
+@keyframes breath{0%{opacity:.85;transform:scale(1)}100%{opacity:1;transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.result-stage::before{animation:none}.float-up,.float-up-delayed{animation:none!important;transform:none!important}}
+.result-content{position:relative;z-index:1;display:flex;flex-direction:column}
+.result-hero{position:relative;width:100%;border-radius:var(--radius);overflow:hidden;background:#05070f center top/cover no-repeat fixed;aspect-ratio:16/10}
+.result-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,15,0) 0%,rgba(5,7,15,0.15) 45%,rgba(5,7,15,0.75) 75%,rgba(5,7,15,0.95) 100%);pointer-events:none}
+.result-hero-overlay{position:absolute;left:0;right:0;bottom:0;padding:1.2rem 1.4rem 1.6rem;text-align:center;z-index:2}
+.result-call{font-size:.72rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:rgba(245,240,227,.85);margin-bottom:.5rem;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.result-name{font-family:Georgia,serif;font-size:clamp(2.4rem,9vw,4.5rem);line-height:1;color:var(--perfil-cor);font-weight:700;letter-spacing:.02em;text-shadow:0 4px 24px rgba(0,0,0,.7);margin-bottom:.7rem}
+.result-label{display:inline-block;font-size:.9rem;font-weight:700;padding:.45rem 1.1rem;border-radius:999px;background:var(--perfil-cor);color:#1a1a1a}
+.result-texts{display:flex;flex-direction:column;gap:.6rem;padding:1.4rem .2rem 0}
+.result-desc{font-size:1.05rem;line-height:1.65;color:var(--ink);margin-top:.3rem}
 .result-desc p{margin-bottom:.9rem}
 .result-desc p:last-child{margin-bottom:0}
-@media (prefers-reduced-motion: no-preference){
-  .float-up{animation:floatUp 6s ease-in-out infinite alternate}
-  .float-up-delayed{animation:floatUp 6s ease-in-out infinite alternate;animation-delay:-3s}
-}
-@keyframes floatUp{
-  0%{transform:translateY(0)}
-  100%{transform:translateY(-6px)}
-}
-.profile-selector{
-  display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0;
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  margin:.5rem 0;
-}
-.profile-selector button{
-  flex:0 0 auto;
-  padding:.45rem .7rem;
-  border-radius:999px;
-  background:var(--card);
-  border:1.5px solid var(--line);
-  color:var(--muted);
-  font-size:.75rem;font-weight:700;
-  white-space:nowrap;
-  cursor:pointer;
-}
+@media (prefers-reduced-motion:no-preference){.float-up{animation:floatUp 6s ease-in-out infinite alternate}.float-up-delayed{animation:floatUp 6s ease-in-out infinite alternate;animation-delay:-3s}}
+@keyframes floatUp{0%{transform:translateY(0)}100%{transform:translateY(-6px)}}
+.profile-selector{display:flex;gap:.4rem;overflow-x:auto;padding:.4rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:.5rem 0}
+.profile-selector button{flex:0 0 auto;padding:.45rem .7rem;border-radius:999px;background:var(--card);border:1.5px solid var(--line);color:var(--muted);font-size:.75rem;font-weight:700;white-space:nowrap;cursor:pointer}
 .profile-selector button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.profile-selector button[aria-pressed="true"]{
-  border-color:var(--perfil-cor);
-  color:var(--perfil-cor);
-  background:color-mix(in srgb, var(--perfil-cor) 12%, transparent);
-}
-.verse-card{
-  background:linear-gradient(135deg, color-mix(in srgb, var(--perfil-cor) 10%, transparent), transparent);
-  border-color:color-mix(in srgb, var(--perfil-cor) 30%, transparent);
-}
-.verse-card blockquote{
-  border-left-color:var(--perfil-cor);
-  margin:0;
-}
+.profile-selector button[aria-pressed="true"]{border-color:var(--perfil-cor);color:var(--perfil-cor);background:color-mix(in srgb,var(--perfil-cor) 12%,transparent)}
+.verse-card{background:linear-gradient(135deg,color-mix(in srgb,var(--perfil-cor) 10%,transparent),transparent);border-color:color-mix(in srgb,var(--perfil-cor) 30%,transparent)}
+.verse-card blockquote{border-left-color:var(--perfil-cor);margin:0}
 .trilhas-list{list-style:none}
-.trilhas-list li{
-  display:flex;gap:.6rem;align-items:flex-start;
-  padding:.5rem 0;border-bottom:1px solid var(--line);
-}
+.trilhas-list li{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem 0;border-bottom:1px solid var(--line)}
 .trilhas-list li:last-child{border-bottom:none}
-.trilhas-list li::before{
-  content:"▸";color:var(--perfil-cor);font-weight:800;font-size:1.1rem;
-}
-.primeiro-passo{
-  background:linear-gradient(135deg, color-mix(in srgb, var(--perfil-cor) 12%, transparent), transparent);
-  border-color:color-mix(in srgb, var(--perfil-cor) 30%, transparent);
-}
+.trilhas-list li::before{content:"▸";color:var(--perfil-cor);font-weight:800;font-size:1.1rem}
+.primeiro-passo{background:linear-gradient(135deg,color-mix(in srgb,var(--perfil-cor) 12%,transparent),transparent);border-color:color-mix(in srgb,var(--perfil-cor) 30%,transparent)}
 .primeiro-passo h3{color:var(--perfil-cor)}
 .result-actions{display:flex;flex-direction:column;gap:.6rem;margin-top:.5rem}
+
+/* JORNADA v5 */
+.jornada-header{padding:.5rem 0 1rem}
+.jornada-header .perfil-tag{font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--perfil-cor);margin-bottom:.3rem}
+.jornada-header h1{font-size:2rem;color:var(--ink);line-height:1.15}
+.jornada-header p{color:var(--muted);margin-top:.5rem;font-size:.95rem}
+
+.beta-box{background:rgba(201,162,39,.06);border:1px dashed rgba(201,162,39,.4);border-radius:var(--radius);padding:1rem;margin-bottom:1rem}
+.beta-box summary{font-size:.85rem;font-weight:700;color:var(--gold);cursor:pointer;list-style:none}
+.beta-box summary::-webkit-details-marker{display:none}
+.beta-box summary::before{content:"▼ ";font-size:.7rem}
+.beta-box[open] summary::before{content:"▲ "}
+.beta-box ul{margin-top:.6rem;padding-left:1.2rem}
+.beta-box li{font-size:.82rem;color:var(--muted);margin-bottom:.4rem;line-height:1.5}
+
+.jornada-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin-bottom:.7rem;display:flex;gap:.8rem;align-items:flex-start;cursor:pointer;transition:border-color .2s}
+.jornada-item:hover{border-color:var(--gold)}
+.jornada-item .icon{font-size:1.6rem;flex:0 0 auto;width:2.2rem;text-align:center}
+.jornada-item .content{flex:1}
+.jornada-item .content h3{font-family:Georgia,serif;font-size:1.05rem;color:var(--ink);margin-bottom:.2rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.jornada-item .content p{font-size:.82rem;color:var(--muted);line-height:1.4}
+.jornada-item .status{font-size:.65rem;font-weight:800;padding:.2rem .5rem;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.status-teste{background:rgba(201,162,39,.15);color:var(--gold);border:1px solid rgba(201,162,39,.3)}
+.status-ok{background:rgba(30,107,58,.2);color:#6bcf7f;border:1px solid rgba(107,207,127,.3)}
+.status-breve{background:rgba(168,159,138,.15);color:var(--muted);border:1px solid rgba(168,159,138,.3)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modal-overlay.on{display:flex}
+.modal{background:var(--bg);border-radius:20px 20px 0 0;width:100%;max-width:480px;max-height:85vh;overflow-y:auto;padding:1.2rem 1rem 2rem;animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-handle{width:40px;height:4px;background:var(--line);border-radius:2px;margin:0 auto .8rem}
+.modal h2{font-family:Georgia,serif;font-size:1.3rem;color:var(--gold);margin-bottom:.6rem}
+.modal-close{position:absolute;top:1rem;right:1rem;font-size:1.5rem;color:var(--muted);background:none;border:none;cursor:pointer}
+
+/* TRILHA DIA */
+.trilha-dia{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;margin-bottom:.7rem}
+.trilha-dia.bloqueado{opacity:.5}
+.trilha-dia .dia-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--perfil-cor);color:#1a1a1a;font-weight:800;font-size:.85rem;margin-right:.5rem}
+.trilha-dia h3{font-family:Georgia,serif;font-size:1.05rem;color:var(--ink);margin-bottom:.4rem}
+.trilha-dia .reflexao{font-size:.88rem;color:var(--ink);line-height:1.5;margin-bottom:.5rem;font-style:italic}
+.trilha-dia .tarefa{font-size:.85rem;color:var(--muted);line-height:1.5}
+.trilha-dia .tarefa b{color:var(--gold)}
+
+/* DIZIMO */
+.dizimo-result{background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.3);border-radius:12px;padding:1rem;margin-top:.8rem}
+.dizimo-result p{margin-bottom:.4rem;font-size:.95rem}
+.dizimo-result b{color:var(--gold);font-size:1.1rem}
+
+/* MENTORIA */
+.mentoria-card{background:linear-gradient(135deg,rgba(201,162,39,.1),transparent);border:1px solid rgba(201,162,39,.3);border-radius:var(--radius);padding:1.2rem;margin-bottom:.7rem}
+.mentoria-card h3{font-family:Georgia,serif;color:var(--gold);font-size:1.1rem;margin-bottom:.5rem}
+.mentoria-card p{font-size:.88rem;color:var(--ink);line-height:1.5;margin-bottom:.6rem}
+.mentoria-card .info{font-size:.82rem;color:var(--muted);margin-bottom:.3rem}
+
+/* LIDERES */
+.lideres-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.6rem}
+.lideres-grid .mini-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem;text-align:center}
+.lideres-grid .mini-card .mini-icon{font-size:1.5rem;margin-bottom:.3rem}
+.lideres-grid .mini-card h4{font-size:.82rem;color:var(--ink);margin-bottom:.2rem}
+.lideres-grid .mini-card p{font-size:.72rem;color:var(--muted)}
+
+/* PODCAST */
+.podcast-ep{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.8rem;margin-bottom:.5rem;display:flex;gap:.7rem;align-items:center}
+.podcast-ep .ep-num{font-size:1.5rem;font-weight:800;color:var(--gold);flex:0 0 auto;width:2.5rem;text-align:center}
+.podcast-ep .ep-info h4{font-size:.9rem;color:var(--ink);margin-bottom:.15rem}
+.podcast-ep .ep-info p{font-size:.78rem;color:var(--muted)}
+
+/* BANCO */
+.banco-list{list-style:none}
+.banco-list li{display:flex;align-items:center;gap:.7rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.banco-list li:last-child{border-bottom:none}
+.banco-list .banco-icon{font-size:1.3rem;flex:0 0 auto}
+.banco-list .banco-name{font-size:.9rem;color:var(--ink);flex:1}
+.banco-list .banco-status{font-size:.72rem;color:var(--muted)}
+
+/* SELo */
+.selo-card{background:linear-gradient(135deg,rgba(107,207,127,.1),transparent);border:1px solid rgba(107,207,127,.3);border-radius:var(--radius);padding:1.2rem;text-align:center}
+.selo-card .selo-icon{font-size:3rem;margin-bottom:.5rem}
+.selo-card h3{font-family:Georgia,serif;color:#6bcf7f;font-size:1.2rem;margin-bottom:.5rem}
+.selo-card p{font-size:.88rem;color:var(--muted);line-height:1.5}
+
+/* EBOOK */
+.ebook-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;display:flex;gap:1rem;align-items:center}
+.ebook-card .ebook-cover{font-size:3rem;flex:0 0 auto}
+.ebook-card .ebook-info h3{font-family:Georgia,serif;color:var(--gold);font-size:1.1rem;margin-bottom:.3rem}
+.ebook-card .ebook-info p{font-size:.85rem;color:var(--muted);line-height:1.4}
+
+/* CONTATOS REDES */
+.redes-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.redes-row a{display:inline-flex;align-items:center;gap:.4rem;padding:.5rem .8rem;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:.82rem;font-weight:600;text-decoration:none}
+.redes-row a:hover{border-color:var(--gold);color:var(--gold)}
 
 @media (min-width:720px){
   .app{max-width:900px}
@@ -266,9 +240,7 @@ blockquote{background:var(--card);border-left:3px solid var(--gold);padding:.8re
   .result-label{font-size:1rem;padding:.55rem 1.4rem}
   .characters-row{grid-template-columns:repeat(5,1fr);gap:.8rem}
 }
-@media (min-width:1024px){
-  .result-hero{aspect-ratio:21/9}
-}
+@media (min-width:1024px){.result-hero{aspect-ratio:21/9}}
 @media (max-width:719px){
   .result-hero{aspect-ratio:3/4;border-radius:0;margin:0 -1rem 0;background-attachment:scroll}
   .result-hero-overlay{padding:1rem 1.2rem 1.4rem}
@@ -277,6 +249,14 @@ blockquote{background:var(--card);border-left:3px solid var(--gold);padding:.8re
 }
 .demo-banner{position:sticky;top:0;z-index:41;background:var(--gold);color:#1a1a1a;text-align:center;font-size:.78rem;font-weight:800;letter-spacing:.06em;padding:.4rem .6rem;box-shadow:0 2px 10px rgba(0,0,0,.3)}
 body.demo-ativo .bar{top:28px}
+
+@media print{
+  body{background:#fff;color:#000}
+  .bar,.btn,.toast,.modal-overlay,.beta-box{display:none!important}
+  .view{display:block!important;padding:1rem}
+  .card,.plan,.trilha-dia,.jornada-item{border:1px solid #ccc;background:#fff}
+  .result-hero{aspect-ratio:16/9;background-attachment:scroll}
+}
 </style>
 </head>
 <body>
@@ -291,6 +271,7 @@ body.demo-ativo .bar{top:28px}
     </nav>
   </header>
 
+  <!-- HOME -->
   <section class="view on" id="view-home" aria-label="Tela inicial">
     <div class="hero">
       <span class="tag">✨ Diagnóstico gratuito</span>
@@ -300,16 +281,13 @@ body.demo-ativo .bar{top:28px}
     <div class="card center" style="margin-top:1.5rem">
       <button class="btn btn-gold" onclick="mostrarDiagnostico()" style="padding:1rem;font-size:1.1rem">Iniciar Diagnóstico →</button>
       <div style="display:flex;justify-content:center;gap:1.5rem;margin-top:1rem;font-size:.85rem;color:var(--muted)">
-        <span>📋 15 perguntas</span>
-        <span>⏱ 3 minutos</span>
+        <span>📋 15 perguntas</span><span>⏱ 3 minutos</span>
       </div>
     </div>
-
     <div class="card">
       <h3 class="serif" style="color:var(--gold);margin-bottom:.6rem">Qual deles é você?</h3>
       <div class="characters-row" role="group" aria-label="Seleção de perfil bíblico"></div>
     </div>
-
     <div class="card">
       <h3 class="serif" style="color:var(--gold);margin-bottom:.6rem">Seu plano atual</h3>
       <p class="muted" id="plano-atual-texto">Freemium — você ainda não liberou Prata ou Ouro.</p>
@@ -325,10 +303,16 @@ body.demo-ativo .bar{top:28px}
     </div>
   </section>
 
+  <!-- DIAGNOSTICO -->
   <section class="view" id="view-diagnostico" aria-label="Questionário"></section>
+
+  <!-- RESULTADO -->
   <section class="view" id="view-resultado" aria-label="Resultado do perfil"></section>
+
+  <!-- ORCAMENTO -->
   <section class="view" id="view-orcamento" aria-label="Orçamento"></section>
 
+  <!-- PLANOS -->
   <section class="view" id="view-planos" aria-label="Planos de acesso">
     <div class="section-title">Escolha seu plano</div>
     <p class="muted small">Pagamento seguro via Asaas. Ao comprar, você recebe seu código de acesso por WhatsApp. <strong>Parcele em até 10x</strong> no cartão.</p>
@@ -388,25 +372,25 @@ body.demo-ativo .bar{top:28px}
       <p class="small muted">Já comprou?</p>
       <button class="btn btn-line" onclick="abrirCodigoAcesso()">Tenho um código de acesso</button>
     </div>
+    <div class="card">
+      <h3 class="serif" style="color:var(--gold);margin-bottom:.6rem">Fale conosco</h3>
+      <p class="small muted">Tire suas dúvidas diretamente pelo WhatsApp ou redes sociais.</p>
+      <div class="redes-row">
+        <a href="https://wa.me/5511995417728" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a href="https://instagram.com/sabedoriafinanceirabiblica" target="_blank" rel="noopener">📷 Instagram</a>
+        <a href="https://youtube.com/@sabedoriafinanceirabiblica" target="_blank" rel="noopener">▶️ YouTube</a>
+        <a href="mailto:contato@sabedoriafinanceirabiblica.com">✉️ E-mail</a>
+      </div>
+    </div>
   </section>
 
+  <!-- CODIGO -->
   <section class="view" id="view-codigo" aria-label="Código de acesso"></section>
 
-  <section class="view" id="view-jornada" aria-label="Minha jornada">
-    <div class="section-title">Minha Jornada</div>
-    <p class="muted small">Ferramentas para continuar crescendo. Escolha por onde começar.</p>
-    <div class="tab-strip" style="margin:.6rem 0" role="tablist">
-      <button class="tab on" data-jtab="trilha" role="tab" onclick="handleJtabClick('trilha')">Trilha 7 dias</button>
-      <button class="tab" data-jtab="dizimo" role="tab" onclick="handleJtabClick('dizimo')">Dízimo</button>
-      <button class="tab" data-jtab="desafio" role="tab" onclick="handleJtabClick('desafio')">Desafio 30</button>
-      <button class="tab" data-jtab="comunidade" role="tab" onclick="handleJtabClick('comunidade')">Comunidade</button>
-    </div>
-    <div id="jtab-trilha"></div>
-    <div id="jtab-dizimo"></div>
-    <div id="jtab-desafio"></div>
-    <div id="jtab-comunidade"></div>
-  </section>
+  <!-- JORNADA -->
+  <section class="view" id="view-jornada" aria-label="Minha jornada"></section>
 
+  <!-- CONTATOS -->
   <section class="view" id="view-contatos" aria-label="Clientes">
     <div class="section-title">Clientes (CRM)</div>
     <div class="row">
@@ -418,6 +402,15 @@ body.demo-ativo .bar{top:28px}
   </section>
 </div>
 
+<!-- MODAL GENÉRICO -->
+<div class="modal-overlay" id="modal-overlay" onclick="fecharModal(event)">
+  <div class="modal" id="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="fecharModal()" aria-label="Fechar">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -427,6 +420,11 @@ var CONFIG = {
   demoOuro: "SFB-OUR-DEMO1",
   demoPrata: "SFB-PRA-DEMO1",
   whatsapp: "5511995417728",
+  whatsappMentoria: "5511995417728",
+  emailMentoria: "mentoria@sabedoriafinanceirabiblica.com",
+  emailContato: "contato@sabedoriafinanceirabiblica.com",
+  instagram: "sabedoriafinanceirabiblica",
+  youtube: "@sabedoriafinanceirabiblica",
   linkPrata: "https://www.asaas.com/000/c/bi7y3fee3fw0hjwg",
   linkOuro: "https://www.asaas.com/000/c/1qxuwow88oz25thm",
   cupomConsulta: "CONSULTA10",
@@ -447,7 +445,7 @@ var IMG = {
   neemias: "./Neemias.JPEG",
   sansao: "./Sansao.JPEG",
   virtuosa: "./Mulhervirtuosa.JPEG",
-  prodigo: "./Filhoprodigo.JPEG",
+  prodigo: "./Filhoprodigo.JPEG"
 };
 
 var PERFIS = [
@@ -614,27 +612,28 @@ var DESAFIO = [
   {tema:"Celebração", tarefa:"Revise seus 30 dias e escreva o que Deus fez com a sua vida financeira.", versiculo:"Fiel é o que vos chama", referencia:"1 Tessalonicenses 5:24"}
 ];
 
+var PODCASTS = [
+  {ep:1, titulo:"José do Egito: poupando nos 7 anos gordos", duracao:"12 min"},
+  {ep:2, titulo:"O Filho Pródigo: quando o dinheiro vira fuga", duracao:"10 min"},
+  {ep:3, titulo:"Mulher Virtuosa: investindo com propósito", duracao:"14 min"},
+  {ep:4, titulo:"Sansão: força sem domínio próprio", duracao:"11 min"},
+  {ep:5, titulo:"Neemias: planejando as muralhas financeiras", duracao:"13 min"},
+  {ep:6, titulo:"Dízimo: taxa ou reconhecimento?", duracao:"9 min"},
+  {ep:7, titulo:"Reserva de emergência: obediência ou medo?", duracao:"11 min"},
+  {ep:8, titulo:"Dívidas: como sair do cativeiro financeiro", duracao:"15 min"}
+];
+
 var LS = {
   get: function(k, def){ try{ var v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; }catch(e){ return def; } },
   set: function(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 };
-var estado = LS.get("sfb-v3-v2", {
-plano: "Freemium",
-codigo: "",
-perfilId: null,
-trilha: {},
-desafio: {},
-contatos: []
+var estado = LS.get("sfb-v5", {
+  plano: "Freemium", codigo: "", perfilId: null,
+  trilha: {}, desafio: {}, contatos: []
 });
 
-function diaEstaDisponivel(dia){
-if (dia === 1) return true;
-return !!estado.trilha[dia - 1];
-}
-
-function podeUsarTrilhaCompleta(){
-return estado.plano === "Prata" || estado.plano === "Ouro";
-}
+function diaEstaDisponivel(dia){ if (dia === 1) return true; return !!estado.trilha[dia - 1]; }
+function podeUsarTrilhaCompleta(){ return estado.plano === "Prata" || estado.plano === "Ouro"; }
 
 function mostrarBannerDemo(plano){
   document.body.classList.add("demo-ativo");
@@ -646,20 +645,11 @@ function mostrarBannerDemo(plano){
 }
 (function aplicarModoDemo(){
   var params = new URLSearchParams(window.location.search);
-  if (params.get("demo") === "ouro") {
-    estado.plano = "Ouro";
-    estado.codigo = CONFIG.demoOuro;
-    salvarEstado();
-    mostrarBannerDemo("Ouro");
-  } else if (params.get("demo") === "prata") {
-    estado.plano = "Prata";
-    estado.codigo = CONFIG.demoPrata;
-    salvarEstado();
-    mostrarBannerDemo("Prata");
-  }
+  if (params.get("demo") === "ouro") { estado.plano = "Ouro"; estado.codigo = CONFIG.demoOuro; salvarEstado(); mostrarBannerDemo("Ouro"); }
+  else if (params.get("demo") === "prata") { estado.plano = "Prata"; estado.codigo = CONFIG.demoPrata; salvarEstado(); mostrarBannerDemo("Prata"); }
 })();
 
-function salvarEstado(){ LS.set("sfb-v3-v2", estado); atualizarPlanoAtual(); }
+function salvarEstado(){ LS.set("sfb-v5", estado); atualizarPlanoAtual(); }
 function atualizarPlanoAtual(){
   var t = document.getElementById("plano-atual-texto");
   if (t) t.textContent = estado.plano + (estado.plano === "Freemium" ? " — você ainda não liberou Prata ou Ouro." : " — acesso liberado.");
@@ -694,13 +684,9 @@ function renderHomeCharacters(){
   var container = document.querySelector(".characters-row");
   if (!container) return;
   container.innerHTML = PERFIS.map(function(p){
-    return '<button class="character-btn" type="button" aria-pressed="false" ' +
-      'aria-label="Ver perfil de ' + esc(p.nome) + ' — ' + esc(p.perfil) + '" ' +
-      'onclick="mostrarResultadoPorId(\'' + p.id + '\')" ' +
-      'style="--perfil-cor:' + p.cor + '">' +
+    return '<button class="character-btn" type="button" aria-pressed="false" aria-label="Ver perfil de ' + esc(p.nome) + '" onclick="mostrarResultadoPorId(\'' + p.id + '\')" style="--perfil-cor:' + p.cor + '">' +
       '<div class="thumb"><img src="' + p.imagem + '" alt="' + esc(p.alt) + '" loading="lazy" /></div>' +
-      '<span class="char-name">' + esc(p.nome) + '</span>' +
-      '</button>';
+      '<span class="char-name">' + esc(p.nome) + '</span></button>';
   }).join("");
 }
 
@@ -722,40 +708,53 @@ function renderResultado(perfil){
   html += '<div class="result-call float-up">Seu perfil financeiro bíblico é</div>';
   html += '<h2 class="result-name float-up-delayed">' + esc(perfil.nome) + '</h2>';
   html += '<div class="result-label float-up">' + esc(perfil.perfil) + '</div>';
-  html += '</div>';
-  html += '</div>';
+  html += '</div></div>';
   html += '<div class="result-texts">';
   html += '<div class="result-desc float-up-delayed">' + perfil.descricaoCompleta + '</div>';
   html += '<div class="profile-selector" role="group" aria-label="Alternar entre perfis">';
   PERFIS.forEach(function(p){
     var ativo = p.id === perfil.id ? 'aria-pressed="true"' : 'aria-pressed="false"';
-    html += '<button type="button" ' + ativo + ' ' +
-      'onclick="mostrarResultadoPorId(\'' + p.id + '\')" ' +
-      'style="--perfil-cor:' + p.cor + '">' +
-      esc(p.nome) + '</button>';
+    html += '<button type="button" ' + ativo + ' onclick="mostrarResultadoPorId(\'' + p.id + '\')" style="--perfil-cor:' + p.cor + '">' + esc(p.nome) + '</button>';
   });
   html += '</div>';
-  html += '<div class="card verse-card">';
-  html += '<blockquote>"' + esc(perfil.versiculo) + '"<br><span class="small" style="color:' + perfil.cor + ';font-weight:700;display:block;margin-top:.4rem">— ' + esc(perfil.referencia) + '</span></blockquote>';
-  html += '</div>';
-  html += '<div class="card"><h3 class="serif" style="color:' + perfil.cor + ';margin-bottom:.6rem">📘 Trilhas recomendadas</h3>';
+  html += '<div class="card verse-card"><blockquote>"' + esc(perfil.versiculo) + '"<br><span class="small" style="color:' + perfil.cor + ';font-weight:700;display:block;margin-top:.4rem">— ' + esc(perfil.referencia) + '</span></blockquote></div>';
+  html += '<div class="card"><h3 class="serif" style="color:' + perfil.cor + ';margin-bottom:.6rem">📘 Sua trilha recomendada</h3>';
   html += '<ul class="trilhas-list">';
-  perfil.trilhas.forEach(function(t){ html += '<li><span>' + esc(t) + '</span></li>'; });
+  perfil.trilhas.forEach(function(t,i){ html += '<li><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:' + perfil.cor + ';color:#1a1a1a;font-weight:800;font-size:.85rem;margin-right:.5rem">' + (i+1) + '</span><span>' + esc(t) + '</span></li>'; });
   html += '</ul></div>';
-  html += '<div class="card primeiro-passo"><h3 class="serif" style="margin-bottom:.4rem">🎯 Primeiro passo hoje</h3>';
+  html += '<div class="card primeiro-passo"><h3 class="serif" style="margin-bottom:.4rem">🎯 Seu primeiro passo</h3>';
   html += '<p class="small" style="line-height:1.6">' + esc(perfil.primeiroPasso) + '</p></div>';
   html += '<div class="result-actions">';
-  html += '<button class="btn btn-gold" onclick="mostrarView(\'jornada\');montarJornada()">Continuar em Minha Jornada →</button>';
-  if (estado.plano === "Prata" || estado.plano === "Ouro") {
-    html += '<button class="btn btn-line btn-sm" onclick="mostrarOrcamento()">Importar orçamento (CSV)</button>';
-  } else {
-    html += '<button class="btn btn-line btn-sm" onclick="mostrarView(\'planos\')">🔒 Orçamento — libere no Prata/Ouro</button>';
-  }
+  html += '<button class="btn btn-gold" onclick="mostrarOrcamento()">Montar meu orçamento →</button>';
+  html += '<button class="btn btn-outline-gold" onclick="mostrarView(\'jornada\');montarJornada()">🧭 Minha jornada: trilha, desafio e mais</button>';
+  html += '<div class="row">';
+  html += '<button class="btn btn-line btn-sm" onclick="compartilharResultado(\'' + esc(perfil.nome) + '\',\'' + esc(perfil.perfil) + '\')">🔗 Compartilhar</button>';
+  html += '<button class="btn btn-line btn-sm" onclick="refazerDiagnostico()">↺ Refazer</button>';
   html += '</div>';
+  html += '<button class="btn btn-line" onclick="window.print()">🖨️ Imprimir ou salvar em PDF</button>';
+  html += '<p class="small muted" style="text-align:center;margin-top:.3rem">Na janela que abrir, escolha "Salvar como PDF" para guardar o resultado em folha A4.</p>';
   html += '</div>';
-  html += '</div>';
-  html += '</div>';
+  html += '</div></div></div>';
   v.innerHTML = html;
+}
+
+function compartilharResultado(nome, perfil){
+  var texto = "Descobri que meu perfil financeiro bíblico é " + nome + " (" + perfil + ")! Faça o diagnóstico gratuito: ";
+  var url = window.location.href;
+  if (navigator.share) {
+    navigator.share({title: "Sabedoria Financeira Bíblica", text: texto, url: url}).catch(function(){});
+  } else {
+    navigator.clipboard.writeText(texto + url).then(function(){ toast("Link copiado! Cole onde quiser compartilhar."); });
+  }
+}
+
+function refazerDiagnostico(){
+  if (!confirm("Refazer o diagnóstico? Seu perfil atual será substituído.")) return;
+  estado.perfilId = null;
+  estado.trilha = {};
+  estado.desafio = {};
+  salvarEstado();
+  mostrarDiagnostico();
 }
 
 var respostas = [];
@@ -783,17 +782,12 @@ function finalizarDiagnostico(){
 }
 
 function mostrarOrcamento(){
-  if (estado.plano !== "Prata" && estado.plano !== "Ouro") {
-    toast("Disponível nos planos Prata e Ouro.");
-    mostrarView("planos");
-    return;
-  }
+  if (estado.plano !== "Prata" && estado.plano !== "Ouro") { toast("Disponível nos planos Prata e Ouro."); mostrarView("planos"); return; }
   var v = document.getElementById("view-orcamento");
-  v.innerHTML = '<button class="back" onclick="mostrarView(\'jornada\');montarJornada()">← Voltar</button>' +
+  v.innerHTML = '<button class="back" onclick="mostrarView(\'resultado\')">← Voltar</button>' +
     '<div class="section-title">Orçamento por CSV</div>' +
     '<div class="card"><p class="small muted">Exporte o extrato do seu banco em CSV e importe aqui.</p></div>' +
-    '<div class="card center">' +
-    '<label style="text-align:left">Arquivo CSV</label>' +
+    '<div class="card center"><label style="text-align:left">Arquivo CSV</label>' +
     '<input type="file" id="csv-file" accept=".csv,text/csv" />' +
     '<button class="btn btn-primary" style="margin-top:.6rem" onclick="lerCSV()">Importar e analisar</button></div>' +
     '<div id="csv-resultado"></div>';
@@ -822,8 +816,7 @@ function lerCSV(){
         '<p>Entradas: <b style="color:#6bcf7f">R$ ' + fmt(totalIn) + '</b> (' + entradas.length + ')</p>' +
         '<p>Saídas: <b style="color:#ff6b6b">R$ ' + fmt(totalOut) + '</b> (' + saidas.length + ')</p>' +
         '<p>Saldo: <b>' + (saldo >= 0 ? '<span style="color:#6bcf7f">' : '<span style="color:#ff6b6b">') + 'R$ ' + fmt(saldo) + '</span></b></p>' +
-        (desconhecido ? '<p class="small muted">' + desconhecido + ' linha(s) não reconhecidas.</p>' : '') +
-        '</div>';
+        (desconhecido ? '<p class="small muted">' + desconhecido + ' linha(s) não reconhecidas.</p>' : '') + '</div>';
     } catch(err){ out.innerHTML = '<p class="muted">Não consegui ler o arquivo.</p>'; }
   };
   reader.readAsText(f);
@@ -853,13 +846,11 @@ function comprar(plano){
 }
 function abrirCodigoAcesso(){
   var v = document.getElementById("view-codigo");
-  v.innerHTML = '<button class="back" onclick="mostrarView(\'home\')">← Voltar</button>' +
+  v.innerHTML = '<button class="back" onclick="mostrarView(\'planos\')">← Voltar</button>' +
     '<div class="section-title">Código de acesso</div>' +
-    '<div class="card">' +
-    '<p class="small muted">Formato: SFB-PRA-0000 ou SFB-OUR-0000.</p>' +
+    '<div class="card"><p class="small muted">Formato: SFB-PRA-0000 ou SFB-OUR-0000.</p>' +
     '<label>Código</label><input id="codigo-input" placeholder="SFB-PRA-0000" autocapitalize="characters" />' +
-    '<button class="btn btn-primary" style="margin-top:.7rem" onclick="validarCodigo()">Validar código</button>' +
-    '</div><div id="codigo-resultado"></div>';
+    '<button class="btn btn-primary" style="margin-top:.7rem" onclick="validarCodigo()">Validar código</button></div><div id="codigo-resultado"></div>';
   mostrarView("codigo");
 }
 function validarCodigo(){
@@ -882,196 +873,381 @@ function validarCodigo(){
 function liberar(plano, codigo, out){
   estado.plano = plano; estado.codigo = codigo; salvarEstado();
   if (sbPronto) sb.from("codigos_acesso").update({status:"Usado", cliente: estado.perfilId || "Cliente", usado_em: new Date().toISOString()}).eq("codigo", codigo).then(function(){});
-  var html = '<div class="card center" style="border-color:#6bcf7f">' +
-    '<span style="font-size:2.6rem">🎉</span>' +
-    '<h3 class="serif" style="color:#6bcf7f">Plano ' + plano + ' liberado!</h3>' +
-    '<p class="small muted">Bem-vindo(a)!</p>';
+  var html = '<div class="card center" style="border-color:#6bcf7f"><span style="font-size:2.6rem">🎉</span>' +
+    '<h3 class="serif" style="color:#6bcf7f">Plano ' + plano + ' liberado!</h3><p class="small muted">Bem-vindo(a)!</p>';
   if (plano === "Ouro") html += '<div class="card" style="margin-top:.6rem;background:rgba(201,162,39,.1)"><p class="small">Cupom: <strong style="color:var(--gold);font-size:1.2rem">' + CONFIG.cupomConsulta + '</strong> (10% off na consulta)</p><button class="btn btn-sm wa" onclick="whatsApp(\'Olá! Tenho o cupom ' + CONFIG.cupomConsulta + '\')">Agendar no WhatsApp</button></div>';
   html += '<button class="btn btn-primary" onclick="mostrarView(\'jornada\');montarJornada()">Ir para Minha Jornada</button></div>';
   out.innerHTML = html;
   atualizarPlanoAtual();
 }
 
-function handleJtabClick(tab){
-  document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("on"); });
-  var btn = document.querySelector('.tab[data-jtab="' + tab + '"]');
-  if (btn) btn.classList.add("on");
-  mostrarJtab(tab);
-}
+// ===== JORNADA v5 =====
 function montarJornada(){
   mostrarView("jornada");
-  mostrarJtab("trilha");
-}
-function mostrarJtab(tab){
-  ["trilha","dizimo","desafio","comunidade"].forEach(function(t){
-    document.getElementById("jtab-" + t).style.display = (t === tab ? "block" : "none");
-  });
-  if (tab === "trilha") montarTrilha();
-  if (tab === "dizimo") montarDizimo();
-  if (tab === "desafio") montarDesafio();
-  if (tab === "comunidade") montarComunidade();
-}
-function podeVerTrilhaCompleta(){ return estado.plano !== "Freemium"; }
+  var perfil = estado.perfilId ? PERFIS.find(function(p){ return p.id === estado.perfilId; }) : PERFIS[1];
+  if (!perfil) perfil = PERFIS[1];
+  var el = document.getElementById("view-jornada");
+  var html = '<div class="jornada-header">';
+  html += '<button class="back" onclick="mostrarView(\'home\')">← Voltar</button>';
+  html += '<div class="perfil-tag" style="color:' + perfil.cor + '">Perfil ' + esc(perfil.nome) + '</div>';
+  html += '<h1>Minha jornada</h1>';
+  html += '<p>Ferramentas para continuar crescendo depois do diagnóstico. Escolha por onde começar.</p>';
+  html += '</div>';
 
-function montarTrilha(){
-  var el = document.getElementById("jtab-trilha");
-  var html = '<p class="small muted">Vídeo, reflexão e tarefa prática por dia. Cada dia libera o seguinte.</p>';
+  // AVISOS BETA
+  html += '<details class="beta-box"><summary>Versão beta: avisos para o desenvolvedor (toque para recolher)</summary><ul>';
+  html += '<li>Trilha de 7 dias: os vídeos são públicos do canal e servem só para teste; não correspondem ao tema do dia. Para a versão final, envie os links de vídeos "não listados" — vídeos marcados como "privado" no YouTube não tocam dentro do app.</li>';
+  html += '<li>Comunidade: o envio grava o testemunho como pendente. Ainda não existe tela de aprovação nem grupo fechado, então nenhum testemunho real aparece para outras pessoas; os exibidos são exemplos ilustrativos.</li>';
+  html += '<li>Líderes de igreja: checklist e orçamento funcionam, mas não são salvos.</li>';
+  html += '<li>Selo, e-book, podcast e conexão com banco: apenas demonstração; nada é vendido, tocado ou conectado.</li>';
+  html += '<li>Podcast: o link do Spotify é uma busca provisória, não um programa oficial.</li>';
+  html += '<li>Mentoria em grupo: o botão abre o aplicativo de e-mail da pessoa; não há inscrição, pagamento nem datas no app.</li>';
+  html += '<li>Progresso da trilha e do desafio: salvo por navegador, sem login. Em outro aparelho a pessoa começa do zero.</li>';
+  html += '</ul></details>';
+
+  // TRILHA 7 DIAS
+  html += '<div class="jornada-item" onclick="abrirModalTrilha()">';
+  html += '<div class="icon">📖</div><div class="content">';
+  html += '<h3>7 dias no caminho de volta <span class="status status-teste">Versão teste</span></h3>';
+  html += '<p>Vídeo, reflexão bíblica e tarefa prática por dia. <b style="color:' + perfil.cor + '">' + contarDiasConcluidos() + ' de 7 dias</b></p>';
+  html += '</div></div>';
+
+  // DIZIMO
+  html += '<div class="jornada-item" onclick="abrirModalDizimo()">';
+  html += '<div class="icon">🧮</div><div class="content">';
+  html += '<h3>Calculadora de dízimo <span class="status status-ok">Funcionando</span></h3>';
+  html += '<p>Dízimo, oferta e o impacto real no meu mês.</p>';
+  html += '</div></div>';
+
+  // DESAFIO 30
+  html += '<div class="jornada-item" onclick="abrirModalDesafio()">';
+  html += '<div class="icon">🔥</div><div class="content">';
+  html += '<h3>Desafio dos 30 dias <span class="status status-ok">Funcionando</span></h3>';
+  html += '<p>Check-in diário, sequência e selos.</p>';
+  html += '</div></div>';
+
+  // COMUNIDADE
+  html += '<div class="jornada-item" onclick="abrirModalComunidade()">';
+  html += '<div class="icon">👥</div><div class="content">';
+  html += '<h3>Comunidade <span class="status status-teste">Versão teste</span></h3>';
+  html += '<p>Testemunhos de transformação financeira.</p>';
+  html += '</div></div>';
+
+  // MENTORIA
+  html += '<div class="jornada-item" onclick="abrirModalMentoria()">';
+  html += '<div class="icon">🎓</div><div class="content">';
+  html += '<h3>Mentoria em grupo <span class="status status-ok">Funcionando</span></h3>';
+  html += '<p>4 semanas ao vivo por Zoom.</p>';
+  html += '</div></div>';
+
+  // LIDERES
+  html += '<div class="jornada-item" onclick="abrirModalLideres()">';
+  html += '<div class="icon">⛪</div><div class="content">';
+  html += '<h3>Para líderes de igreja <span class="status status-teste">Versão teste</span></h3>';
+  html += '<p>Célula, prestação de contas e orçamento.</p>';
+  html += '</div></div>';
+
+  // SELO
+  html += '<div class="jornada-item" onclick="abrirModalSelo()">';
+  html += '<div class="icon">🏅</div><div class="content">';
+  html += '<h3>Selo Igreja Saudável <span class="status status-breve">Em breve</span></h3>';
+  html += '<p>Conheça a proposta de certificação.</p>';
+  html += '</div></div>';
+
+  // EBOOK
+  html += '<div class="jornada-item" onclick="abrirModalEbook()">';
+  html += '<div class="icon">📚</div><div class="content">';
+  html += '<h3>E-book e devocional <span class="status status-breve">Em breve</span></h3>';
+  html += '<p>30 devocionais sobre dinheiro nas Escrituras.</p>';
+  html += '</div></div>';
+
+  // PODCAST
+  html += '<div class="jornada-item" onclick="abrirModalPodcast()">';
+  html += '<div class="icon">🎙️</div><div class="content">';
+  html += '<h3>Podcast <span class="status status-breve">Em breve</span></h3>';
+  html += '<p>10 minutos por semana de casos bíblicos.</p>';
+  html += '</div></div>';
+
+  // BANCO
+  html += '<div class="jornada-item" onclick="abrirModalBanco()">';
+  html += '<div class="icon">🏦</div><div class="content">';
+  html += '<h3>Conectar meu banco <span class="status status-breve">Em breve</span></h3>';
+  html += '<p>Despesas categorizadas automaticamente.</p>';
+  html += '</div></div>';
+
+  // REDES SOCIAIS
+  html += '<div class="card" style="margin-top:1rem">';
+  html += '<h3 class="serif" style="color:var(--gold);margin-bottom:.4rem">Siga-nos</h3>';
+  html += '<p class="small muted">Conteúdo novo toda semana sobre finanças à luz da Bíblia.</p>';
+  html += '<div class="redes-row">';
+  html += '<a href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">💬 WhatsApp</a>';
+  html += '<a href="https://instagram.com/' + CONFIG.instagram + '" target="_blank" rel="noopener">📷 Instagram</a>';
+  html += '<a href="https://youtube.com/' + CONFIG.youtube + '" target="_blank" rel="noopener">▶️ YouTube</a>';
+  html += '<a href="mailto:' + CONFIG.emailContato + '">✉️ E-mail</a>';
+  html += '</div></div>';
+
+  el.innerHTML = html;
+}
+
+function contarDiasConcluidos(){
+  var n = 0;
+  for (var d=1; d<=7; d++){ if (estado.trilha[d]) n++; }
+  return n;
+}
+
+// ===== MODAIS =====
+function abrirModal(html){
+  document.getElementById("modal-body").innerHTML = html;
+  document.getElementById("modal-overlay").classList.add("on");
+}
+function fecharModal(e){
+  if (e && e.target !== document.getElementById("modal-overlay") && e.type === "click") return;
+  document.getElementById("modal-overlay").classList.remove("on");
+}
+
+function abrirModalTrilha(){
+  var perfil = estado.perfilId ? PERFIS.find(function(p){ return p.id === estado.perfilId; }) : PERFIS[1];
+  var html = '<h2>📖 7 dias no caminho de volta</h2>';
+  html += '<p class="small muted" style="margin-bottom:1rem">Vídeo, reflexão bíblica e tarefa prática por dia. Cada dia libera o seguinte.</p>';
   TRILHA.forEach(function(d){
     var feito = !!estado.trilha[d.dia];
     var disponivel = diaEstaDisponivel(d.dia);
     var requerPlano = (d.dia > 1) && !podeUsarTrilhaCompleta();
     var bloqueado = !disponivel;
-
+    html += '<div class="trilha-dia' + (bloqueado || requerPlano ? ' bloqueado' : '') + '">';
+    html += '<h3><span class="dia-num">' + d.dia + '</span> ' + esc(d.titulo) + '</h3>';
     if (requerPlano && disponivel) {
-      html += '<div class="card" style="opacity:.7;border-color:rgba(201,162,39,.35)">';
-      html += '<h3 class="serif" style="color:var(--gold)">Dia ' + d.dia + ' · ' + esc(d.titulo) + '</h3>';
-      html += '<span class="badge badge-gold">Libere o próximo passo</span> <span class="small muted">Você concluiu o Dia ' + (d.dia-1) + '. Continue com Prata ou Ouro.</span>';
-      html += '<div style="margin-top:.6rem"><button class="btn btn-sm btn-gold" onclick="mostrarView(\'planos\')">Liberar agora</button></div>';
-      html += '</div>';
+      html += '<p class="small muted">Você concluiu o Dia ' + (d.dia-1) + '. Continue com Prata ou Ouro para liberar.</p>';
+      html += '<button class="btn btn-sm btn-gold" style="margin-top:.5rem" onclick="fecharModal();mostrarView(\'planos\')">Liberar agora</button>';
     } else if (bloqueado) {
-      html += '<div class="card" style="opacity:.45">';
-      html += '<h3 class="serif" style="color:var(--gold)">Dia ' + d.dia + ' · ' + esc(d.titulo) + '</h3>';
-      html += '<span class="badge badge-gray">🔒 Conclua o Dia ' + (d.dia-1) + '</span>';
-      html += '</div>';
+      html += '<p class="small muted">🔒 Conclua o Dia ' + (d.dia-1) + ' para liberar.</p>';
     } else {
-      html += '<div class="card">';
-      html += '<h3 class="serif" style="color:var(--gold)">Dia ' + d.dia + ' · ' + esc(d.titulo) + '</h3>';
-      html += '<p class="small" style="margin:.4rem 0">' + esc(d.reflexao) + '</p>';
-      html += '<p class="small"><b>Tarefa:</b> ' + esc(d.tarefa) + '</p>';
+      html += '<p class="reflexao">' + esc(d.reflexao) + '</p>';
+      html += '<p class="tarefa"><b>Tarefa:</b> ' + esc(d.tarefa) + '</p>';
       html += '<label class="small" style="margin-top:.6rem"><input type="checkbox" style="width:auto;margin-right:.4rem" ' + (feito ? 'checked' : '') + ' onchange="marcarDia(' + d.dia + ', this.checked)"> Concluí este dia</label>';
-      html += '</div>';
     }
+    html += '</div>';
   });
-  el.innerHTML = html;
+  abrirModal(html);
 }
+
 function marcarDia(dia, val){
   estado.trilha[dia] = val;
   salvarEstado();
   if (val && dia < 7) toast("Dia " + dia + " concluído! Dia " + (dia+1) + " liberado. 👏");
   else if (val && dia === 7) toast("Parabéns, você concluiu a trilha de 7 dias! 🏆");
   else toast("Dia " + dia + " desmarcado.");
-  montarTrilha();
+  abrirModalTrilha();
 }
 
-function montarDizimo(){
-  var el = document.getElementById("jtab-dizimo");
+function abrirModalDizimo(){
   var renda = estado.renda || 0;
-  var html = '<div class="card"><h3 class="serif" style="color:var(--gold)">Calculadora de dízimo</h3>' +
-    '<p class="small muted">"Trazei todos os dízimos à casa do tesouro." — Malaquias 3:10</p>' +
-    '<label>Renda do mês (R$)</label><input type="number" id="renda-input" value="' + (renda || "") + '" placeholder="0.00" />' +
-    '<button class="btn btn-primary" style="margin-top:.7rem" onclick="calcularDizimo()">Calcular</button>' +
-    '<div id="dizimo-resultado" style="margin-top:.8rem"></div></div>';
-  el.innerHTML = html;
+  var html = '<h2>🧮 Calculadora de dízimo</h2>';
+  html += '<p class="small muted" style="margin-bottom:1rem">"Trazei todos os dízimos à casa do tesouro." — Malaquias 3:10</p>';
+  html += '<label>Renda do mês (R$)</label>';
+  html += '<input type="number" id="renda-input" value="' + (renda || "") + '" placeholder="0.00" />';
+  html += '<button class="btn btn-primary" style="margin-top:.7rem" onclick="calcularDizimoModal()">Calcular</button>';
+  html += '<div id="dizimo-resultado-modal" style="margin-top:.8rem"></div>';
+  abrirModal(html);
 }
-function calcularDizimo(){
+function calcularDizimoModal(){
   var renda = parseFloat(document.getElementById("renda-input").value) || 0;
   estado.renda = renda; salvarEstado();
-  document.getElementById("dizimo-resultado").innerHTML =
-    '<div class="card" style="background:rgba(201,162,39,.1)"><p>Dízimo (10%): <b style="color:var(--gold)">R$ ' + fmt(renda * 0.10) + '</b></p>' +
-    '<p class="small">Oferta sugerida (2%): <b>R$ ' + fmt(renda * 0.02) + '</b></p></div>';
+  document.getElementById("dizimo-resultado-modal").innerHTML =
+    '<div class="dizimo-result"><p>Dízimo (10%): <b>R$ ' + fmt(renda * 0.10) + '</b></p>' +
+    '<p>Oferta sugerida (2%): <b>R$ ' + fmt(renda * 0.02) + '</b></p>' +
+    '<p style="margin-top:.5rem;font-size:.85rem;color:var(--muted)">Restante para suas contas: <b style="color:var(--ink)">R$ ' + fmt(renda * 0.88) + '</b></p></div>';
 }
 
-function montarDesafio(){
-  var el = document.getElementById("jtab-desafio");
+function abrirModalDesafio(){
   if (estado.plano !== "Prata" && estado.plano !== "Ouro") {
-    el.innerHTML = '<div class="card center" style="margin-top:1rem">' +
-      '<span style="font-size:2.6rem">🔒</span>' +
-      '<h3 class="serif" style="color:var(--gold)">Desafio dos 30 dias</h3>' +
-      '<p class="small muted">Disponível nos planos Prata e Ouro.</p>' +
-      '<button class="btn btn-gold" onclick="mostrarView(\'planos\')">Liberar agora</button></div>';
+    abrirModal('<h2>🔥 Desafio dos 30 dias</h2><p class="muted" style="margin:1rem 0">Disponível nos planos Prata e Ouro.</p><button class="btn btn-gold" onclick="fecharModal();mostrarView(\'planos\')">Liberar agora</button>');
     return;
   }
-  var html = '<p class="small muted">30 dias de atitudes com base bíblica para transformar sua vida financeira. Cada dia traz um tema, um versículo e uma tarefa prática.</p>';
+  var html = '<h2>🔥 Desafio dos 30 dias</h2>';
+  html += '<p class="small muted" style="margin-bottom:1rem">30 dias de atitudes com base bíblica. Cada dia traz um tema, um versículo e uma tarefa prática.</p>';
   html += '<div class="days30">';
   for (var i=0;i<30;i++){
     var on = !!estado.desafio[(i+1)];
-    html += '<div class="day30 ' + (on ? 'on' : '') + '" onclick="marcarDesafio(' + (i+1) + ')" role="button" tabindex="0" aria-pressed="' + (on?'true':'false') + '">' + (i+1) + '</div>';
+    html += '<div class="day30 ' + (on ? 'on' : '') + '" onclick="marcarDesafioModal(' + (i+1) + ')" role="button" tabindex="0">' + (i+1) + '</div>';
   }
   html += '</div>';
   var concluidos = 0;
   for (var d=1; d<=30; d++){ if (estado.desafio[d]) concluidos++; }
-  html += '<div class="card" style="margin-top:.8rem"><h3 class="serif" style="color:var(--gold)">Dia de hoje</h3><div id="desafio-detalhe"></div></div>';
+  html += '<p class="small muted" style="margin-top:.6rem;text-align:center">' + concluidos + ' de 30 dias concluídos</p>';
   if (concluidos >= 30) {
-    html += '<div class="card center" style="border-color:var(--gold);background:rgba(201,162,39,.1);margin-top:.8rem">' +
-      '<span style="font-size:2.6rem">🎉</span>' +
-      '<h3 class="serif" style="color:var(--gold)">30 dias concluídos!</h3>' +
-      '<p class="small muted">Você venceu o desafio! Mantenha o hábito e cresça mais:</p>' +
-      '<button class="btn btn-gold" style="margin-top:.6rem" onclick="reiniciarDesafio()">Reiniciar mais 30 dias</button>' +
-      '<button class="btn btn-line" style="margin-top:.5rem" onclick="mostrarView(\'planos\')">Conhecer o plano Ouro</button>' +
-      '</div>';
+    html += '<div class="card center" style="border-color:var(--gold);background:rgba(201,162,39,.1);margin-top:.8rem"><span style="font-size:2.6rem">🎉</span><h3 class="serif" style="color:var(--gold)">30 dias concluídos!</h3><button class="btn btn-gold" style="margin-top:.6rem" onclick="reiniciarDesafio()">Reiniciar mais 30 dias</button></div>';
   }
-  el.innerHTML = html;
   var diaDoMes = Math.min(30, Math.max(1, new Date().getDate()));
-  mostrarDesafioDoDia(diaDoMes);
+  var d = DESAFIO[diaDoMes-1];
+  html += '<div class="card" style="margin-top:.8rem"><h3 class="serif" style="color:var(--gold)">Dia de hoje — Dia ' + diaDoMes + '</h3>';
+  html += '<span class="badge badge-gold">' + esc(d.tema) + '</span>';
+  html += '<blockquote style="margin-top:.5rem">"' + esc(d.versiculo) + '"<br><span class="small muted">— ' + esc(d.referencia) + '</span></blockquote>';
+  html += '<p class="small"><b>Tarefa:</b> ' + esc(d.tarefa) + '</p></div>';
+  abrirModal(html);
 }
-function mostrarDesafioDoDia(dia){
-  var el = document.getElementById("desafio-detalhe");
-  if (!el) return;
-  var d = DESAFIO[dia-1];
-  var concluido = !!estado.desafio[dia];
-  el.innerHTML = '<span class="badge badge-gold">Dia ' + dia + ' · ' + esc(d.tema) + '</span>' +
-    '<blockquote>"' + esc(d.versiculo) + '"<br><span class="small muted">— ' + esc(d.referencia) + '</span></blockquote>' +
-    '<p class="small"><b>Tarefa:</b> ' + esc(d.tarefa) + '</p>' +
-    '<label class="small" style="margin-top:.6rem"><input type="checkbox" style="width:auto;margin-right:.4rem" ' + (concluido ? 'checked' : '') + ' onchange="marcarDesafio(' + dia + ')"> Concluí este dia</label>';
-}
+function marcarDesafioModal(d){ estado.desafio[d] = !estado.desafio[d]; salvarEstado(); abrirModalDesafio(); }
 function reiniciarDesafio(){
-  if (!confirm("Reiniciar o desafio do zero? Seu progresso atual será zerado.")) return;
-  estado.desafio = {}; salvarEstado(); montarDesafio(); toast("Desafio reiniciado! 🚀");
+  if (!confirm("Reiniciar o desafio do zero?")) return;
+  estado.desafio = {}; salvarEstado(); abrirModalDesafio(); toast("Desafio reiniciado! 🚀");
 }
-function marcarDesafio(d){ estado.desafio[d] = !estado.desafio[d]; salvarEstado(); montarDesafio(); }
 
-function montarComunidade(){
-  var el = document.getElementById("jtab-comunidade");
-  if (estado.plano === "Freemium") {
-    el.innerHTML = '<div class="card center" style="margin-top:1rem">' +
-      '<span style="font-size:2.6rem">🔒</span>' +
-      '<h3 class="serif" style="color:var(--gold)">Comunidade</h3>' +
-      '<p class="small muted">Disponível nos planos Prata e Ouro.</p>' +
-      '<button class="btn btn-gold" onclick="mostrarView(\'planos\')">Liberar agora</button></div>';
-    return;
-  }
-  var html = '<div class="card"><h3 class="serif" style="color:var(--gold)">Comunidade</h3>' +
-    '<p class="small muted">Compartilhe seu testemunho.</p>' +
-    '<label>Seu nome</label><input id="test-nome" placeholder="Como quer aparecer" />' +
-    '<label>Testemunho</label><textarea id="test-texto" placeholder="O que mudou?"></textarea>' +
-    '<button class="btn btn-primary" style="margin-top:.7rem" onclick="enviarTestemunho()">Enviar testemunho</button></div>' +
-    '<div id="testemunhos-lista"></div>';
-  el.innerHTML = html;
-  carregarTestemunhos();
+function abrirModalComunidade(){
+  var html = '<h2>👥 Comunidade</h2>';
+  html += '<p class="small muted" style="margin-bottom:1rem">Compartilhe seu testemunho de transformação financeira.</p>';
+  html += '<label>Seu nome</label><input id="test-nome" placeholder="Como quer aparecer" />';
+  html += '<label>Testemunho</label><textarea id="test-texto" placeholder="O que mudou?"></textarea>';
+  html += '<button class="btn btn-primary" style="margin-top:.7rem" onclick="enviarTestemunhoModal()">Enviar testemunho</button>';
+  html += '<div id="testemunhos-lista-modal" style="margin-top:1rem"></div>';
+  abrirModal(html);
+  carregarTestemunhosModal();
 }
-function enviarTestemunho(){
+function enviarTestemunhoModal(){
   var nome = (document.getElementById("test-nome").value || "Anônimo").trim();
   var texto = document.getElementById("test-texto").value.trim();
   if (!texto){ alert("Escreva seu testemunho."); return; }
-  if (sbPronto) {
-    sb.from("testemunhos").insert({nome:nome, texto:texto}).then(function(res){
-      if (res.error){ salvarTestemunhoLocal(nome, texto); } else { toast("Testemunho enviado! 🙌"); carregarTestemunhos(); }
-    });
-  } else salvarTestemunhoLocal(nome, texto);
-}
-function salvarTestemunhoLocal(nome, texto){
   var list = LS.get("sfb-testemunhos", []);
-  list.unshift({nome:nome, texto:texto});
+  list.unshift({nome:nome, texto:texto, criado_em: new Date().toISOString()});
   if (list.length > 20) list = list.slice(0,20);
   LS.set("sfb-testemunhos", list);
   toast("Testemunho enviado! 🙌");
-  carregarTestemunhos();
+  carregarTestemunhosModal();
 }
-function carregarTestemunhos(){
-  var el = document.getElementById("testemunhos-lista");
-  if (sbPronto) {
-    sb.from("testemunhos").select("*").order("criado_em", {ascending:false}).limit(20).then(function(res){
-      if (res.error){ renderTestemunhos(LS.get("sfb-testemunhos", []), el); } else renderTestemunhos(res.data, el);
-    });
-  } else renderTestemunhos(LS.get("sfb-testemunhos", []), el);
-}
-function renderTestemunhos(list, el){
-  if (!list.length){ el.innerHTML = '<p class="small muted">Nenhum testemunho ainda.</p>'; return; }
-  var html = '<div class="section-title" style="margin-top:1rem">Testemunhos</div>';
+function carregarTestemunhosModal(){
+  var el = document.getElementById("testemunhos-lista-modal");
+  var list = LS.get("sfb-testemunhos", []);
+  if (!list.length){ el.innerHTML = '<p class="small muted">Nenhum testemunho ainda. Seja o primeiro!</p>'; return; }
+  var html = '<div class="section-title" style="margin-top:0">Testemunhos</div>';
   list.forEach(function(t){ html += '<blockquote>"' + esc(t.texto) + '"<br><span class="small muted">— ' + esc(t.nome) + '</span></blockquote>'; });
   el.innerHTML = html;
 }
 
+function abrirModalMentoria(){
+  var html = '<h2>🎓 Mentoria em grupo</h2>';
+  html += '<div class="mentoria-card">';
+  html += '<h3>4 semanas de transformação financeira</h3>';
+  html += '<p>Encontros ao vivo pelo Zoom com acompanhamento prático para aplicar os princípios bíblicos nas suas finanças.</p>';
+  html += '<div class="info">📅 <b>Quando:</b> Turmas abertas periodicamente</div>';
+  html += '<div class="info">⏱️ <b>Duração:</b> 4 semanas (1 encontro por semana)</div>';
+  html += '<div class="info">💻 <b>Formato:</b> Ao vivo pelo Zoom (gravado)</div>';
+  html += '<div class="info">👥 <b>Turmas:</b> Até 20 pessoas por turma</div>';
+  html += '</div>';
+  html += '<h3 style="font-family:Georgia,serif;color:var(--gold);margin:1rem 0 .5rem">O que você vai aprender</h3>';
+  html += '<ul class="checklist">';
+  html += '<li>📖 <span><b>Semana 1:</b><br><span class="small muted">Descobrir seu perfil financeiro bíblico e sua história com o dinheiro.</span></span></li>';
+  html += '<li>📊 <span><b>Semana 2:</b><br><span class="small muted">Montar seu primeiro orçamento e separar o dízimo.</span></span></li>';
+  html += '<li>🎯 <span><b>Semana 3:</b><br><span class="small muted">Criar sua reserva de emergência e plano para dívidas.</span></span></li>';
+  html += '<li>🌱 <span><b>Semana 4:</b><br><span class="small muted">Investir com propósito e deixar um legado.</span></span></li>';
+  html += '</ul>';
+  html += '<div class="card center" style="margin-top:1rem">';
+  html += '<p class="small muted">Quer entrar na próxima turma? Entre em contato:</p>';
+  html += '<button class="btn wa" style="margin-top:.5rem" onclick="whatsApp(\'Olá! Quero saber sobre a próxima turma de mentoria em grupo.\')">💬 Chamar no WhatsApp</button>';
+  html += '<button class="btn btn-line" style="margin-top:.5rem" onclick="window.location.href=\'mailto:' + CONFIG.emailMentoria + '?subject=Inscrição Mentoria em Grupo\'">✉️ Enviar e-mail</button>';
+  html += '</div>';
+  html += '<div class="redes-row" style="margin-top:.8rem">';
+  html += '<a href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">💬 WhatsApp</a>';
+  html += '<a href="https://instagram.com/' + CONFIG.instagram + '" target="_blank" rel="noopener">📷 Instagram</a>';
+  html += '<a href="mailto:' + CONFIG.emailMentoria + '">✉️ E-mail</a>';
+  html += '</div>';
+  abrirModal(html);
+}
+
+function abrirModalLideres(){
+  var html = '<h2>⛪ Para líderes de igreja</h2>';
+  html += '<p class="small muted" style="margin-bottom:1rem">Ferramentas para ajudar sua célula ou grupo pequeno a crescer financeiramente com base bíblica.</p>';
+  html += '<div class="lideres-grid">';
+  html += '<div class="mini-card"><div class="mini-icon">📋</div><h4>Checklist da célula</h4><p>Roteiro de 4 encontros sobre finanças bíblicas.</p></div>';
+  html += '<div class="mini-card"><div class="mini-icon">📊</div><h4>Prestação de contas</h4><p>Modelo simples de transparência financeira.</p></div>';
+  html += '<div class="mini-card"><div class="mini-icon">💰</div><h4>Orçamento da igreja</h4><p>Planilha para controlar entradas e saídas.</p></div>';
+  html += '<div class="mini-card"><div class="mini-icon">🎓</div><h4>Material de ensino</h4><p>Slides e estudos prontos para usar.</p></div>';
+  html += '</div>';
+  html += '<div class="card" style="margin-top:1rem">';
+  html += '<h3 class="serif" style="color:var(--gold);margin-bottom:.5rem">Quer levar isso para sua igreja?</h3>';
+  html += '<p class="small muted">Entre em contato e vamos conversar sobre como implementar.</p>';
+  html += '<button class="btn wa" style="margin-top:.6rem" onclick="whatsApp(\'Olá! Sou líder de igreja e quero saber sobre o material para células.\')">💬 Chamar no WhatsApp</button>';
+  html += '<button class="btn btn-line" style="margin-top:.5rem" onclick="window.location.href=\'mailto:' + CONFIG.emailContato + '?subject=Material para Líderes de Igreja\'">✉️ Enviar e-mail</button>';
+  html += '</div>';
+  abrirModal(html);
+}
+
+function abrirModalSelo(){
+  var html = '<div class="selo-card">';
+  html += '<div class="selo-icon">🏅</div>';
+  html += '<h3>Selo Igreja Saudável</h3>';
+  html += '<p>Uma certificação para igrejas que ensinam mordomia financeira com excelência, transparência e fruto visível na vida dos membros.</p>';
+  html += '</div>';
+  html += '<div class="card" style="margin-top:1rem">';
+  html += '<h3 class="serif" style="color:var(--gold);margin-bottom:.5rem">Critérios do selo</h3>';
+  html += '<ul class="checklist">';
+  html += '<li>✅ <span><b>Ensino regular</b><br><span class="small muted">Pelo menos 4 mensagens sobre finanças por ano.</span></span></li>';
+  html += '<li>✅ <span><b>Transparência</b><br><span class="small muted">Prestação de contas trimestral para a congregação.</span></span></li>';
+  html += '<li>✅ <span><b>Fruto visível</b><br><span class="small muted">Membros relatando mudança real nas finanças.</span></span></li>';
+  html += '<li>✅ <span><b>Generosidade</b><br><span class="small muted">Igreja que pratica e ensina o dízimo e ofertas.</span></span></li>';
+  html += '</ul>';
+  html += '</div>';
+  html += '<div class="card center"><p class="small muted">🔜 Em breve — cadastre seu interesse:</p>';
+  html += '<button class="btn btn-gold" style="margin-top:.5rem" onclick="whatsApp(\'Olá! Quero saber mais sobre o Selo Igreja Saudável.\')">💬 Quero saber mais</button></div>';
+  abrirModal(html);
+}
+
+function abrirModalEbook(){
+  var html = '<div class="ebook-card">';
+  html += '<div class="ebook-cover">📖</div>';
+  html += '<div class="ebook-info">';
+  html += '<h3>30 Devocionais sobre Dinheiro</h3>';
+  html += '<p>Um mês de reflexões bíblicas práticas sobre mordomia, generosidade, planejamento e legado financeiro.</p>';
+  html += '</div></div>';
+  html += '<div class="card" style="margin-top:1rem">';
+  html += '<h3 class="serif" style="color:var(--gold);margin-bottom:.5rem">O que você vai encontrar</h3>';
+  html += '<ul class="checklist">';
+  html += '<li>📖 <span><b>30 devocionais</b><br><span class="small muted">Um por dia, com versículo, reflexão e oração.</span></span></li>';
+  html += '<li>✍️ <span><b>Exercícios práticos</b><br><span class="small muted">Tarefas curtas para aplicar no mesmo dia.</span></span></li>';
+  html += '<li>📊 <span><b>Planilhas bônus</b><br><span class="small muted">Orçamento, reserva e plano de dívidas.</span></span></li>';
+  html += '<li>🎁 <span><b>Formato PDF + ePub</b><br><span class="small muted">Leia no celular, tablet ou Kindle.</span></span></li>';
+  html += '</ul>';
+  html += '</div>';
+  html += '<div class="card center"><p class="small muted">🔜 Em breve — cadastre seu interesse:</p>';
+  html += '<button class="btn btn-gold" style="margin-top:.5rem" onclick="whatsApp(\'Olá! Quero saber quando o e-book de devocionais estiver disponível.\')">💬 Quero ser avisado</button></div>';
+  abrirModal(html);
+}
+
+function abrirModalPodcast(){
+  var html = '<h2>🎙️ Podcast</h2>';
+  html += '<p class="small muted" style="margin-bottom:1rem">10 minutos por semana de casos bíblicos aplicados às finanças de hoje.</p>';
+  html += '<div class="card center" style="background:rgba(30,107,58,.1);border-color:rgba(107,207,127,.3)">';
+  html += '<p class="small"><b style="color:#6bcf7f">🔜 Em breve</b> — os episódios estão em produção.</p>';
+  html += '</div>';
+  html += '<div class="section-title" style="margin-top:1rem">Episódios previstos</div>';
+  PODCASTS.forEach(function(ep){
+    html += '<div class="podcast-ep"><div class="ep-num">' + ep.ep + '</div><div class="ep-info"><h4>' + esc(ep.titulo) + '</h4><p>⏱️ ' + esc(ep.duracao) + '</p></div></div>';
+  });
+  html += '<div class="card center" style="margin-top:1rem"><p class="small muted">Quer ser avisado quando lançar?</p>';
+  html += '<button class="btn btn-gold" style="margin-top:.5rem" onclick="whatsApp(\'Olá! Quero ser avisado quando o podcast Sabedoria Financeira Bíblica lançar.\')">💬 Quero ser avisado</button></div>';
+  abrirModal(html);
+}
+
+function abrirModalBanco(){
+  var html = '<h2>🏦 Conectar meu banco</h2>';
+  html += '<p class="small muted" style="margin-bottom:1rem">Despesas categorizadas automaticamente para você enxergar para onde o dinheiro está indo.</p>';
+  html += '<div class="card center" style="background:rgba(30,107,58,.1);border-color:rgba(107,207,127,.3)">';
+  html += '<p class="small"><b style="color:#6bcf7f">🔜 Em breve</b> — integração em desenvolvimento.</p>';
+  html += '</div>';
+  html += '<div class="section-title" style="margin-top:1rem">Bancos previstos</div>';
+  html += '<ul class="banco-list">';
+  html += '<li><span class="banco-icon">🟡</span><span class="banco-name">Banco do Brasil</span><span class="banco-status">Em breve</span></li>';
+  html += '<li><span class="banco-icon">🔵</span><span class="banco-name">Bradesco</span><span class="banco-status">Em breve</span></li>';
+  html += '<li><span class="banco-icon">🟠</span><span class="banco-name">Itaú</span><span class="banco-status">Em breve</span></li>';
+  html += '<li><span class="banco-icon">🔴</span><span class="banco-name">Santander</span><span class="banco-status">Em breve</span></li>';
+  html += '<li><span class="banco-icon">🟣</span><span class="banco-name">Nubank</span><span class="banco-status">Em breve</span></li>';
+  html += '<li><span class="banco-icon">🟢</span><span class="banco-name">Caixa</span><span class="banco-status">Em breve</span></li>';
+  html += '</ul>';
+  html += '<div class="card" style="margin-top:1rem"><h3 class="serif" style="color:var(--gold);margin-bottom:.5rem">Enquanto isso...</h3>';
+  html += '<p class="small muted">Use a importação por CSV (disponível nos planos Prata e Ouro) para analisar seus extratos manualmente.</p>';
+  html += '<button class="btn btn-primary" style="margin-top:.6rem" onclick="fecharModal();mostrarOrcamento()">Importar CSV agora</button></div>';
+  abrirModal(html);
+}
+
+// ===== CONTATOS CRM =====
 function novoContato(){
   var el = document.getElementById("contatos-form");
   el.innerHTML = '<div class="card" style="margin-top:.8rem"><h3 class="serif" style="color:var(--gold)">Novo contato</h3>' +
@@ -1083,8 +1259,7 @@ function novoContato(){
     '<label>Forma de pagamento</label><input id="c-pagto" />' +
     '<label>Código de acesso</label><input id="c-codigo" placeholder="SFB-PRA-0000" />' +
     '<label>Observações</label><textarea id="c-obs"></textarea>' +
-    '<div class="row" style="margin-top:.7rem"><button class="btn btn-primary" onclick="salvarContato()">Salvar</button><button class="btn btn-line" onclick="document.getElementById(\'contatos-form\').innerHTML=\'\'">Cancelar</button></div>' +
-  '</div>';
+    '<div class="row" style="margin-top:.7rem"><button class="btn btn-primary" onclick="salvarContato()">Salvar</button><button class="btn btn-line" onclick="document.getElementById(\'contatos-form\').innerHTML=\'\'">Cancelar</button></div></div>';
   el.scrollIntoView({behavior:"smooth"});
 }
 function salvarContato(){
@@ -1105,8 +1280,7 @@ function salvarContato(){
     sb.from("contatos").insert({nome:c.nome,whatsapp:c.whatsapp,email:c.email,plano:c.plano,data_compra:c.data_compra||null,valor_pago:parseFloat(c.valor_pago)||null,forma_pagamento:c.forma_pagamento,codigo_acesso:c.codigo_acesso,status:c.status,observacoes:c.observacoes}).then(function(res){
       if (res.error) addContatoLocal(c);
       document.getElementById("contatos-form").innerHTML = "";
-      listarContatos();
-      toast("Contato salvo! ✅");
+      listarContatos(); toast("Contato salvo! ✅");
     });
   } else { addContatoLocal(c); document.getElementById("contatos-form").innerHTML = ""; listarContatos(); toast("Contato salvo! ✅ (demo)"); }
 }
@@ -1124,8 +1298,7 @@ function renderContatos(list, el){
   var html = '<div class="section-title">Contatos (' + list.length + ')</div>';
   list.forEach(function(c, idx){
     var contatoId = c.id ? "'" + esc(c.id) + "'" : "'index-" + idx + "'";
-    html += '<div class="card">' +
-      '<div style="display:flex;justify-content:space-between;align-items:center"><b>' + esc(c.nome) + '</b><span class="badge ' + (c.plano === "Prata" ? "badge-gold" : c.plano === "Ouro" ? "badge-green" : "badge-gray") + '">' + esc(c.plano) + '</span></div>' +
+    html += '<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>' + esc(c.nome) + '</b><span class="badge ' + (c.plano === "Prata" ? "badge-gold" : c.plano === "Ouro" ? "badge-green" : "badge-gray") + '">' + esc(c.plano) + '</span></div>' +
       '<p class="small muted" style="margin:.2rem 0">' + (c.whatsapp ? "📱 " + esc(c.whatsapp) : "") + (c.email ? " · " + esc(c.email) : "") + (c.codigo_acesso ? " · " + esc(c.codigo_acesso) : "") + '</p>' +
       (c.valor_pago ? '<p class="small">R$ ' + esc(c.valor_pago) + (c.forma_pagamento ? " · " + esc(c.forma_pagamento) : "") + '</p>' : '') +
       (c.observacoes ? '<p class="small muted">' + esc(c.observacoes) + '</p>' : '') +
@@ -1139,22 +1312,13 @@ function removerContato(id, idx){
   if (!confirm("Remover este contato?")) return;
   var isLocal = !id || String(id).indexOf("local-") === 0 || String(id).indexOf("index-") === 0;
   if (sbPronto && !isLocal) {
-    sb.from("contatos").delete().eq("id", id).then(function(res){
-      listarContatos();
-      toast(res.error ? "Erro ao remover." : "Contato removido.");
-    });
-  } else {
-    estado.contatos.splice(idx,1); salvarEstado(); listarContatos();
-    toast("Contato removido (local).");
-  }
+    sb.from("contatos").delete().eq("id", id).then(function(res){ listarContatos(); toast(res.error ? "Erro ao remover." : "Contato removido."); });
+  } else { estado.contatos.splice(idx,1); salvarEstado(); listarContatos(); toast("Contato removido (local)."); }
 }
 function exportarContatosCSV(){
   var dados = estado.contatos;
   if (sbPronto){
-    sb.from("contatos").select("*").order("criado_em",{ascending:false}).then(function(res){
-      if (!res.error) gerarCSV(res.data);
-      toast("Exportando…");
-    });
+    sb.from("contatos").select("*").order("criado_em",{ascending:false}).then(function(res){ if (!res.error) gerarCSV(res.data); toast("Exportando…"); });
   } else gerarCSV(dados);
 }
 function gerarCSV(list){
@@ -1170,19 +1334,13 @@ function gerarCSV(list){
   toast("CSV gerado!");
 }
 
+// INIT
 renderHomeCharacters();
 atualizarPlanoAtual();
-if (estado.perfilId) {
-var p = PERFIS.find(function(x){ return x.id === estado.perfilId; });
-if (p) renderResultado(p);
-}
-
+if (estado.perfilId) { var p = PERFIS.find(function(x){ return x.id === estado.perfilId; }); if (p) renderResultado(p); }
 (function modoAdmin(){
-var params = new URLSearchParams(window.location.search);
-if (params.get("admin") === "true") {
-  var btn = document.getElementById("nav-clientes");
-  if (btn) btn.style.display = "";
-}
+  var params = new URLSearchParams(window.location.search);
+  if (params.get("admin") === "true") { var btn = document.getElementById("nav-clientes"); if (btn) btn.style.display = ""; }
 })();
 </script>
 </body>
